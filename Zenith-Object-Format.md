@@ -2,6 +2,10 @@
 
 Zenith was built with data driven design in mind. It makes use of a custom objects format, the **Zenith Object Format** (zof for short), to specify a scene’s elements, so that recompilation is not a burden if we decide to modify object properties or add components to a game object.
 
-Zenith object files, those with a .zof extension, can be parsed within the engine using the ZEngine::LoadZOF function, as described in the Engine page.
+Zenith object files, those with a .zof extension, can be parsed within the engine using the `ZEngine::LoadZOF` function, as described in the Engine page.
 
-The current implementation uses a simple scanner and recursive descent parser to populate a ZOFTree structure with all object data. This tree can then be walked to retrieve the needed data.
+The current implementation uses a simple scanner and recursive descent parser to populate a **[ZOFTree](#zoftree)** structure with all object data. This tree can then be walked to retrieve the needed data.
+
+## Format Specification
+
+## ZOFTree
