@@ -2,7 +2,7 @@ The **ZEngine** class is the heart and soul of the Zenith engine, hence its fait
 
 The first thing to do when creating any Zenith game is to initialize the engine with a game instance and the desired window dimensions:
     
-               `ZEngine::Initialize(game, 1920, 1080)`
+               ```c++ZEngine::Initialize(game, 1920, 1080)```
 
 This call initializes all the necessary engine subsystems and sets the current game instance. The game argument should be an STL shared pointer to a ZGame instance, which I will describe further down. 
 
