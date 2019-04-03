@@ -14,7 +14,7 @@ These components can then be added to game objects, as described in the Game Obj
     gameObject->AddComponent(comp);
     anotherGameObject->AddComponent(anotherComp);
 ```
-Zenith comes with some useful, prebuilt components: [ZGraphicsComponent](#zgraphicscomponent), ZCameraComponent, ZPhysicsComponent and ZScriptComponent. These are described below.
+Zenith comes with some useful, prebuilt components: **[ZGraphicsComponent](#zgraphicscomponent)**, **[ZCameraComponent](#zcameracomponent)**, **[ZPhysicsComponent](#zphysicscomponent)** and **[ZScriptComponent](#zscriptcomponent)**. These are described below.
 
 ## ZGraphicsComponent
 
@@ -41,3 +41,9 @@ We can also set the active camera through which we wish to render the object, as
 The above two methods are mostly used internally within the engine, but are made public for flexibility.
 
 Adding a material to a game object with a ZGraphicsComponent can be done through the component’s `AddMaterial` method. A ZGraphicsComponent can support many materials per object, which allows us to set different materials for the different mesh groups of a model.
+
+## ZCameraComponent
+
+## ZPhysicsComponent
+
+## ZScriptComponent
