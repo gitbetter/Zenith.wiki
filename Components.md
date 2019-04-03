@@ -62,6 +62,13 @@ As a bonus, we can set the camera movement style to either `ZCameraMovementStyle
 ```c++
     cameraComp->SetMovementStyle(ZCameraMovementStyle::Follow);
 ```
+After creating and initializing our camera component, we can attach it to a game object using the game object's `AddComponent` method, add this to our game and set it as the active camera if we wish.
+```c++
+    cameraObject->AddComponent(cameraComp);
+    game->AddGameObject(cameraObject);
+    game->SetActiveCamera(cameraObject);
+```
+Note that we can access the current game using `ZEngine::Game()`. I used a simple `game` variable here to keep it short.
 ## ZPhysicsComponent
 
 ## ZScriptComponent
