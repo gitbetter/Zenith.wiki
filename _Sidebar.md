@@ -6,3 +6,5 @@
 [Processes](https://github.com/gitbetter/Zenith/wiki/Processes)
 
 [Game Objects](https://github.com/gitbetter/Zenith/wiki/Game-Objects)
+
+[Components](https://github.com/gitbetter/Zenith/wiki/Components)
