@@ -1,3 +1,5 @@
+## Overview
+
 Components are the behavioral brains of Zenith game objects. They can easily be plugged in and reused to provide highly extensible game object operations. We can easily create our own by subclassing the **ZComponent** class. The ZComponent interface itself subclasses **ZProcess**, so all of the relevant methods are avaiable.
 
 We initialize any ZComponent by calling it’s corresponding `Initialize` method, or using the overloaded initializer of the same name that takes a **ZOFNode** as it’s parameter.
