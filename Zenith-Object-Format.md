@@ -8,4 +8,17 @@ The current implementation uses a simple scanner and recursive descent parser to
 
 ## Format Specification
 
+All objects in a zof file can be delimited by an initial identifier and a terminating ^ caret. Properties are delimited between two colons. Here's an example of simple game object:
+```
+    ZGO_05
+        :position [10.0, 10.0, 0.0]:
+        :scale [3.0, 3.0, 3.0]:
+        :enabled No:
+    ^
+```
+White space, new lines and carriage returns are safely ignored, so we are just as well writing:
+```
+    ZGO_05 :position [10.0, 10.0, 0.0]: :scale [3.0, 3.0, 3.0]: :enabled No: ^
+```
+Although this is clearly not as readable.
 ## ZOFTree
