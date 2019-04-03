@@ -9,7 +9,7 @@ The first thing to do when creating any Zenith game is to initialize the engine 
 
 This call initializes all the necessary engine subsystems and sets the current game instance. The game argument should be an STL shared pointer to a **ZGame** instance, described in the [Game](https://github.com/gitbetter/Zenith/wiki/Game) page. 
 
-To parse a _.zof_ file (more on this in the Zenith Object Format page), we can call the static `LoadZOF` engine method, passing in the path to the _.zof_ file as the only parameter:
+To parse a _.zof_ file (more on this in the **Zenith Object Format** page), we can call the static `LoadZOF` engine method, passing in the path to the _.zof_ file as the only parameter:
 ```c++
     ZEngine::LoadZOF(path)
 ```
