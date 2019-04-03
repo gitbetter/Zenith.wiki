@@ -57,4 +57,9 @@ We can use the templated `Value` method of the resulting **ZOFPropertyNode** to 
 ```c++
     auto val = prop->Value<ZOFNumber>(0);
 ```
-The numeric parameter passed in to the function specifies the position of the value to fetch, as we can have multiple values for a given property. The template argument is a special value type, **ZOFValueTerminal**, which is itself a templated wrapper type that allows us to store any kind of value we'd like. Currently, the engine comes with four specializations of **ZOFValueTerminal**: **ZOFNumber**, **ZOFString**, **ZOFNumberList** and **ZOFStringList**.
+The numeric parameter passed in to the function specifies the position of the value to fetch, as we can have multiple values for a given property. The template argument is a special value type, **ZOFValueTerminal**, which is itself a templated wrapper type that allows us to store any kind of value we'd like. Currently, the engine comes with four specializations of **ZOFValueTerminal**: **ZOFNumber**, **ZOFString**, **ZOFNumberList** and **ZOFStringList**. The above call tells the property node to fetch the first **ZOFNumber** value available.
+
+Subsequently, we can query the underlying value of the **ZOFValueTerminal** by using its `value` member:
+```c++
+    float num = val->value;  // Assuming val is of a ZOFNumber
+```
