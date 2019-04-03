@@ -13,3 +13,4 @@ We can access the [sol2](https://github.com/ThePhD/sol2) Lua state by simply cal
 ```c++
     ZEngine::ScriptManager()->LuaState();
 ```
+Zenith exposes a few core global methods to the Lua runtime. If you wish to add your own methods, simply define your own static method in the **ZScriptInternalExports** class, and make sure to register it in `ZScriptExports::Register`.
