@@ -62,6 +62,7 @@ The numeric parameter passed in to the function specifies the position of the va
 * **ZOFString**
 * **ZOFNumberList**
 * **ZOFStringList** 
+
 The above call tells the property node to fetch the first **ZOFNumber** value available.
 
 Subsequently, we can query the underlying value of the **ZOFValueTerminal** by using its `value` member:
