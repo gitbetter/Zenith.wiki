@@ -39,7 +39,9 @@ We can nest one object in another by simply remembering to delimit appropriately
         ^
     ^
 ```
-Note that for certain objects and properties, using an id as the property value acts as a reference to the object with that id in the final parse result. The shaders property above, for example, will reference an object named ZSH_01 found in the same file.
+Built in Zenith components are specified in zof files be omitting the initial Z from the class name (e.g. GraphicsComponent, CameraComponent, PhysicsComponent, ScriptComponent).
+
+Note that for certain objects and properties, using an id as the property value acts as a reference to the object with that id in the final parse result. The shaders property above, for example, will reference an object named _ZSH_01_ found in the same file.
 
 Zenith follows certain identifier conventions to resolve the different object types. All game object identifiers should start with `ZGO`, all shaders with `ZSH`, all textures with `ZTEX`, all scripts with `ZSCR` and all UI elements with `ZUI`. Refer to [basic_scene.zof](https://github.com/gitbetter/Zenith/blob/master/basic_scene.zof) for a more complete object file example.
 ## ZOFTree
