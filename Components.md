@@ -78,5 +78,23 @@ After creating and initializing our camera component, we can attach it to a game
 ```
 Note that we can access the current game using `ZEngine::Game()`. I used a simple `game` variable here to keep it short.
 ## ZPhysicsComponent
+The **ZPhysicsComponent** can be attached to game objects to simulate real world Newtonian mechanics. Zenith uses wrapper classes to allow different physics engines to be swapped in and out, but is currently using the Bullet Physics library as the underlying physics system. Go to [https://github.com/bulletphysics/bullet3](https://github.com/bulletphysics/bullet3) for more information on the Bullet library.
 
+We can create and initialize a **ZPhysicsComponent** in the standard way, using a **ZOFNode** initializer:
+```c++
+    auto physicsComp = std::make_shared<ZPhysicsComponent>();
+    physicsComp->Initialize(node);
+```
+Alternatively, we can build up the physics component by creating an instance and using the necessary setters to supply data:
+```c++
+    physicsComp->SetMass(20.0f); // In Kg
+    physicsComp->SetDamping(0.4f);  // Should typically be in the range [0, 1]
+```
+We can query any of the set properties with a corresponding getter. We can also add forces and torques to our simulated game objects:
+```c++
+    physicsComp->AddForce(glm::vec3(3.0f, 0.5f, 5.0f));
+    physicsComp->AddForceAtPoint(force, point); // both force and point are glm::vec3 types
+    physicsComp->AddTorque(torque); // also takes in a glm::vec3
+```
+Take a look at the Physics page for more info on how to work with physics in Zenith. 
 ## ZScriptComponent
