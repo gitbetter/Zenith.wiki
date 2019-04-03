@@ -4,3 +4,5 @@
 [Game](https://github.com/gitbetter/Zenith/wiki/Game)
 
 [Processes](https://github.com/gitbetter/Zenith/wiki/Processes)
+
+[Game Objects](https://github.com/gitbetter/Zenith/wiki/GameObjects)
