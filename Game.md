@@ -1,10 +1,10 @@
-If the **ZEngine** is the heart and soul of a Zenith application, the **ZGame** is the circulatory system. It is responsible for running the main, high-level game loop, and keeps track of game objects, cameras, lights and the game's skybox. 
+If the [ZEngine](https://github.com/gitbetter/Zenith/wiki/Engine) is the heart and soul of a Zenith application, the **ZGame** is the circulatory system. It is responsible for running the main, high-level game loop, and keeps track of game objects, cameras, lights and the game's skybox. 
 
 All Zenith objects are handled using STL smart pointers, so creating a new ZGame instance is a trivial task:
 ```c++
     auto game = std::make_shared<ZGame>();
 ```
-A game instance should provided to the engine upon initialization, as described in the ZEngine page.
+A game instance should be provided to the engine upon initialization, as described in the [Engine](https://github.com/gitbetter/Zenith/wiki/Engine) page.
 
 The main purpose of the ZGame class is to handle the main game loop, so it would behoove us not to call the appreciably important `RunGameLoop` method when we are ready to run the game:
 ```c++
@@ -19,6 +19,6 @@ We can also tell the game to use the default engine skybox by calling the `SetDe
 ```c++
     game->SetDefaultSkybox();
 ```
-This uses the default skybox textures, as listed under the ZEngine properties in the ZEngine page.
+This uses the default skybox textures, as listed under the [ZEngine properties](https://github.com/gitbetter/Zenith/wiki/Engine).
 
 The `CleanUp` method can be called to properly free up any resources, but this method is automatically called when `ZEngine::CleanUp` executes, so call that instead on application shutdown.
