@@ -2,13 +2,13 @@
 
 If the **[ZEngine](https://github.com/gitbetter/Zenith/wiki/Engine)** is the heart and soul of a Zenith application, the **ZGame** is the circulatory system. It is responsible for running the main, high-level game loop, and keeps track of game objects, cameras, lights and the game's skybox. 
 
-All Zenith objects are handled using STL smart pointers, so creating a new ZGame instance is a trivial task:
+All Zenith objects are handled using STL smart pointers, so creating a new **ZGame** instance is a trivial task:
 ```c++
     auto game = std::make_shared<ZGame>();
 ```
 A game instance should be provided to the engine upon initialization, as described in the [Engine](https://github.com/gitbetter/Zenith/wiki/Engine) page.
 
-The main purpose of the ZGame class is to handle the main game loop, so it would behoove us not to call the appreciably important `RunGameLoop` method when we are ready to run the game:
+The main purpose of the **ZGame** class is to handle the main game loop, so it would behoove us not to call the appreciably important `RunGameLoop` method when we are ready to run the game:
 ```c++
     game->RunGameLoop();
 ```
