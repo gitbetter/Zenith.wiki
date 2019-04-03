@@ -1,0 +1,39 @@
+A **ZGameObject** is the central point of focus in any Zenith game. It defines game objects that can be placed and manipulated in the world, whether they are visible or not. It is a subclass of **ZProcess**, described in the Process page.
+
+We can create a game object simply by calling the `ZGameObject` constructor, preferably using an STL smart pointer:
+```c++
+    auto gameObject = std::make_shared<ZGameObject>();
+```
+We can also pass in a position and/or orientation to the constructor. Note that Zenith currently uses glm, the [OpenGL Mathematics](https://glm.g-truc.net/0.9.9/index.html) library, to perform most vector and math operations:
+```c++
+    glm::vec3 position = glm::vec3(1.0f, 0.0f, -3.0f);
+    glm::quat orientation = glm::quat(glm::vec3(pitch, yaw, roll));
+    auto gameObject = std::make_shared<ZGameObject>(position, orientation);
+```
+A third option is to pass a smart pointer to a **ZOFNode**. The ZOFNode struct is described in more detail in the Zenith Object Format page.
+```c++
+    auto gameObject = std::make_shared<ZGameObject>(node);
+```
+We can modify the game object transform by calling any of `SetPosition`, `SetOrientation` or `SetScale`, or directly using the `SetModelMatrix` method.
+```c++
+    gameObject->SetPosition(glm::vec3(5.0f, 1.0f, -3.0f));
+    gameObject->SetOrientation(glm::quat(glm::vec3(pitch, yaw, roll)));
+```
+It is also possible to query transform information using the corresponding getters:
+```c++
+    gameObject->Position();
+    gameObject->Orientation();
+    gameObject->ModelMatrix();
+```
+Several other methods of a similar nature are available. 
+
+Zenith follows an entity-component model, and therefore makes it trivial to manipulate components on a game object. Check out the ZComponent class for more information on components. Assuming we have previously defined and initialized a camera component into a shared pointer, we can do the following:
+```c++
+    gameObject->AddComponent(cameraComponent);
+    auto cameraComp = gameObject->FindComponent<ZCameraComponent>();   // Returns the camera component just added
+    gameObject->RemoveComponent<ZCameraComponent>();
+```
+As described in the ZGame page, we must subsequently add this game object to the current game so that it renders and updates as expected.
+```c++
+    ZEngine::Game()->AddGameObject(gameObject);
+```
