@@ -1,8 +1,8 @@
 # Zenith
-[Engine](https://github.com/gitbetter/Zenith/wiki/Engine)
+   [Engine](https://github.com/gitbetter/Zenith/wiki/Engine)
 
-[Game](https://github.com/gitbetter/Zenith/wiki/Game)
+   [Game](https://github.com/gitbetter/Zenith/wiki/Game)
 
-[Processes](https://github.com/gitbetter/Zenith/wiki/Processes)
+   [Processes](https://github.com/gitbetter/Zenith/wiki/Processes)
 
-[Game Objects](https://github.com/gitbetter/Zenith/wiki/Game-Objects)
+   [Game Objects](https://github.com/gitbetter/Zenith/wiki/Game-Objects)
