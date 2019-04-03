@@ -1,4 +1,4 @@
-Zenith attempts to stay true to an entity-component architecture, so it would be remiss not to have an interface that can be inherited by all updatable and renderable objects and components. The **ZProcess** class is an abstract interface that includes such methods, alongside other useful methods, such as for pausing and aborting a process.
+Zenith attempts to stay true to an [entity-component architecture](https://en.wikipedia.org/wiki/Entity_component_system), so it would be remiss not to have an interface that can be inherited by all updatable and renderable objects and components. The **ZProcess** class is an abstract interface that includes such methods, alongside other useful methods, such as for pausing and aborting a process.
 
 Upon creating a ZProcess pointer, we can attach it to the engine process runner:
 ```c++
