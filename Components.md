@@ -14,7 +14,7 @@ These components can then be added to game objects, as described in the Game Obj
     gameObject->AddComponent(comp);
     anotherGameObject->AddComponent(anotherComp);
 ```
-Zenith comes with some useful, prebuilt components: 
+Zenith has a fresh set of useful, built-in components: 
 
 **[ZGraphicsComponent](#zgraphicscomponent)** 
 
