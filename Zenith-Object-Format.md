@@ -53,3 +53,8 @@ Most objects parsed will be stored in the **ZOFObjectNode** subclass. This subcl
 ```c++
     std::shared_ptr<ZOFPropertyNode> prop = objNode->properties["yourProp"];
 ```
+We can use the templated `Value` method of the resulting **ZOFPropertyNode** to fetch the value associated with the property:
+```c++
+    auto val = prop->Value<ZOFNumber>(0);
+```
+The numeric parameter passed in to the function specifies the position of the value to fetch, as we can have multiple values for a given property. The template argument is a special value type, **ZOFValueTerminal**, which is itself a templated wrapper type that allows us to store any kind of value we'd like. Currently, the engine comes with four specializations of **ZOFValueTerminal**: **ZOFNumber**, **ZOFString**, **ZOFNumberList** and **ZOFStringList**.
