@@ -14,7 +14,15 @@ These components can then be added to game objects, as described in the Game Obj
     gameObject->AddComponent(comp);
     anotherGameObject->AddComponent(anotherComp);
 ```
-Zenith comes with some useful, prebuilt components: **[ZGraphicsComponent](#zgraphicscomponent)**, **[ZCameraComponent](#zcameracomponent)**, **[ZPhysicsComponent](#zphysicscomponent)** and **[ZScriptComponent](#zscriptcomponent)**. These are described below.
+Zenith comes with some useful, prebuilt components: 
+
+**[ZGraphicsComponent](#zgraphicscomponent)** 
+
+**[ZCameraComponent](#zcameracomponent)**
+
+**[ZPhysicsComponent](#zphysicscomponent)**
+
+**[ZScriptComponent](#zscriptcomponent)**
 
 ## ZGraphicsComponent
 
