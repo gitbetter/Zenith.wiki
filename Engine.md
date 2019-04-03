@@ -8,13 +8,13 @@ ZEngine::Initialize(game, 1920, 1080)
 This call initializes all the necessary engine subsystems and sets the current game instance. The game argument should be an STL shared pointer to a ZGame instance, which I will describe further down. 
 
 To parse a .zof file (also described further down), we can call the static LoadZOF engine method, passing in the path to the .zof file as the only parameter:
-
-                 `ZEngine::LoadZOF(path)`
-
+```c++
+ZEngine::LoadZOF(path)
+```
 This method returns a ZOFLoadResult, which is a struct that consists of maps for game objects and UI elements, which we can use to add to our game instance, or manipulate in any other way we’d like.
 
 When any application is ready to terminate, it should call the CleanUp static engine method to ensure that resources are properly deallocated and all subsystems shutdown successfully.
-
-                `ZEngine::CleanUp()`
-
+```c++
+ZEngine::CleanUp()
+```
 Following is a listing of other useful ZEngine methods and properties. The subsystems will be described in their respective pages.
