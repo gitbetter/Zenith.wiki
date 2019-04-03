@@ -1,1 +1,1 @@
-Zenith is extensible, free and ready to be tinkered with, so we're glad you're here. Take a look at the main.cpp file under the _Source/ directory to get a feel for how the engine life cycle works. Keep reading to get even more acquainted with Zenith. Godspeed.
+Zenith is extensible, free and ready to be tinkered with, so we're glad you're here. Take a look at the [main.cpp](https://github.com/gitbetter/Zenith/blob/master/_Source/main.cpp) file to get a feel for how the engine life cycle works. Keep reading and get even more acquainted with Zenith. Godspeed.
