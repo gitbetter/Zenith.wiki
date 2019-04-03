@@ -67,5 +67,5 @@ The above call tells the property node to fetch the first **ZOFNumber** value av
 
 Subsequently, we can query the underlying value of the **ZOFValueTerminal** by using its `value` member:
 ```c++
-    float num = val->value;  // Assuming val is of a ZOFNumber
+    float num = val->value;  // Assuming val is a ZOFNumber
 ```
