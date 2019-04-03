@@ -32,3 +32,23 @@ All Zenith processes, whether objects, components or other classes, contain a pr
     // Append or prepend to this as you see fit and feel free to use your own RNG implementation.
     id_ = ZEngine::IDSequence()->Next();
 ```
+
+## ZProcessRunner
+
+**ZProcessRunner** is a subsystem that initialized by the engine. It is responsible for updating and handling ZProcess objects.
+
+To attach a process to the runner we simply call it’s `AttachProcess` method and pass in the process pointer like so:
+```c++
+    ZEngine::ProcessRunner()->AttachProcess(process);
+```
+We can kill all the currently running processes by calling `AbortAllProcesses`:
+```c++
+    ZEngine::ProcessRunner()->AbortAllProcesses(true);
+```
+By passing in a boolean, we instruct the process runner as to whether or not it should immediately abort a process, or leave it in its current state. Regardless, all processes will be removed from the runner's internal list.
+
+Ticking the process runner is as simple as calling its `UpdateProcesses` method:
+```c++
+    ZEngine::ProcessRunner()->UpdateProcesses();
+```
+If a process is attached in an uninitialized state, this method will properly initialize the process. Thenceforth, a process’s `Update` method will be called until it is aborted, or finished, at which point the process runner will queue any child process if it exists, and then proceed to remove the finished parent process from the internal list.
