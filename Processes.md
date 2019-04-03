@@ -6,7 +6,7 @@ Upon creating a ZProcess pointer, we can attach it to the engine process runner:
 ```c++
     ZEngine::ProcessRunner()->AttachProcess(process);
 ```
-Take a look at the ZProcessRunner section for more information on the process runner implementation.
+Take a look at the [ZProcessRunner](#zprocessrunner) section for more information on the process runner implementation.
 
 We can query the state of a process using some of the provided helper methods:
 ```c++
