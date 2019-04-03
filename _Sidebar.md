@@ -9,6 +9,8 @@
 
 [Components](https://github.com/gitbetter/Zenith/wiki/Components)
 
+[Events](https://github.com/gitbetter/Zenith/wiki/Events)
+
 [Scripting](https://github.com/gitbetter/Zenith/wiki/Scripting)
 
 [Zenith Object Format](https://github.com/gitbetter/Zenith/wiki/Zenith-Object-Format)
