@@ -8,7 +8,7 @@ The current implementation uses a simple scanner and recursive descent parser to
 
 ## Format Specification
 
-All objects in a zof file can be delimited by an initial identifier and a terminating ^ caret. Properties are delimited between two colons. Here's an example of simple game object:
+All objects in a zof file should be delimited by an initial identifier and a terminating ^ caret. Properties are delimited between two colons. Here's an example of simple game object:
 ```
     ZGO_05
         :position [10.0, 10.0, 0.0]:
