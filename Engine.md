@@ -17,3 +17,4 @@ When any application is ready to terminate, it should call the `CleanUp` static 
 ```c++
     ZEngine::CleanUp()
 ```
+Zenith uses the OpenGL Mathematics library (glm) for most vector and math operations. If you are not familiar with glm, take a look at some of the API documentation at [https://glm.g-truc.net/0.9.9/index.html](https://glm.g-truc.net/0.9.9/index.html).
