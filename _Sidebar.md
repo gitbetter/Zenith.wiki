@@ -8,3 +8,5 @@
 [Game Objects](https://github.com/gitbetter/Zenith/wiki/Game-Objects)
 
 [Components](https://github.com/gitbetter/Zenith/wiki/Components)
+
+[Zenith Object Format](https://github.com/gitbetter/Zenith/wiki/Zenith-Object-Format)
