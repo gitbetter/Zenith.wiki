@@ -49,4 +49,4 @@ The internal **ZOFParser** class parses zof files to build a tree representation
 ```c++
     _Z(node->ToString(), ZINFO);
 ```
-Most objects parsed will be stored in the **ZOFObjectNode** sublcass.
+Most objects parsed will be stored in the **ZOFObjectNode** subclass. This subclass contains a `properties` member that is used to access a properties map, where the key is the property name and the value a **ZOFPropertyNode** pointer.
