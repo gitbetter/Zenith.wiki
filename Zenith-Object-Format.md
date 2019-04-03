@@ -20,5 +20,26 @@ White space, new lines and carriage returns are safely ignored, so we are just a
 ```
     ZGO_05 :position [10.0, 10.0, 0.0]: :scale [3.0, 3.0, 3.0]: :enabled No: ^
 ```
-Although this is clearly not as readable.
+Although this is clearly not as readable. Note the use of brackets for lists. We can create lists from numbers, strings and identifiers, but a list may only contain items of a single type:
+```
+    ZGO_15
+        :strings ["This is a string", "This is not a string, but a lie"]:
+        :ids [an_identifier, no_quotes_needed, but_no_spaces_allowed]:
+        :numbers [0.0, 7.0, 7.0, 3.0, 4.0]: # read this one upside down.. in a calculator
+    ^
+```
+Note that we can also include comments. The zof parser will ignore anything after a # character.
+We can nest one object in another by simply remembering to delimit appropriately with a ^. This is also how we include components in an object:
+```
+    ZGO_23
+        :prop "Something relevant":
+        GraphicsComponent
+            :model "a/path/to/a/model":
+            :shaders [ZSH_01]:
+        ^
+    ^
+```
+Note that for certain objects and properties, using an id as the property value acts as a reference to the object with that id in the final parse result. The shaders property above, for example, will reference an object named ZSH_01 found in the same file.
+
+Zenith follows certain identifier conventions to resolve the different object types. All game object identifiers should start with `ZGO`, all shaders with `ZSH`, all textures with `ZTEX`, all scripts with `ZSCR` and all UI elements with `ZUI`. Refer to basic_scene.zof for a more complete object file example.
 ## ZOFTree
