@@ -2,7 +2,7 @@
 
 Zenith attempts to stay true to an [entity-component architecture](https://en.wikipedia.org/wiki/Entity_component_system), so it would be remiss not to have an interface that can be inherited by all updatable and renderable objects and components. The **ZProcess** class is an abstract interface that includes such methods, alongside other useful methods, such as for pausing and aborting a process.
 
-Upon creating a ZProcess pointer, we can attach it to the engine process runner:
+Upon creating a **ZProcess** pointer, we can attach it to the engine process runner:
 ```c++
     ZEngine::ProcessRunner()->AttachProcess(process);
 ```
@@ -26,7 +26,7 @@ An interesting property of processes is that we can chain them. Any child we att
 ```c++
     process->AttachChild(childProcess);
 ```
-All Zenith processes, whether objects, components or other classes, contain a protected `id_` member, which should be set when the object is initialized. For this purpose, Zenith also provides an id sequence generator, which uses the STL mersenne twister implementation to generate pseudo-random number sequences for use as ids. More info is available in the ZIDSequence page.
+All Zenith processes, whether objects, components or other classes, contain a protected `id_` member, which should be set when the object is initialized. For this purpose, Zenith also provides an id sequence generator, which uses the STL mersenne twister implementation to generate pseudo-random number sequences for use as ids. More info is available in the **ZIDSequence** page.
 ```c++
     // Set a unique id for every subclass instance of ZProcess.
     // Append or prepend to this as you see fit and feel free to use your own RNG implementation.
@@ -35,7 +35,7 @@ All Zenith processes, whether objects, components or other classes, contain a pr
 
 ## ZProcessRunner
 
-**ZProcessRunner** is a subsystem that initialized by the engine. It is responsible for updating and handling ZProcess objects.
+**ZProcessRunner** is a subsystem that initialized by the engine. It is responsible for updating and handling **ZProcess** objects.
 
 To attach a process to the runner we simply call it’s `AttachProcess` method and pass in the process pointer like so:
 ```c++
