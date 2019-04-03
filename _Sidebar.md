@@ -9,4 +9,6 @@
 
 [Components](https://github.com/gitbetter/Zenith/wiki/Components)
 
+[Scripting](https://github.com/gitbetter/Zenith/wiki/Scripting)
+
 [Zenith Object Format](https://github.com/gitbetter/Zenith/wiki/Zenith-Object-Format)
