@@ -44,6 +44,24 @@ Adding a material to a game object with a ZGraphicsComponent can be done through
 
 ## ZCameraComponent
 
+Attaching a **ZCameraComponent** to any game object will allow that object to act as a game camera. We can create a camera component with the usual **ZOFNode** initializer:
+```c++
+    auto cameraComp = std::make_shared<ZCameraComponent>();
+    cameraComp->Initialize(node);
+```
+We can also also call the ZCameraComponent constructor with the camera type and/or camera position:
+```c++
+    auto cameraComp = std::make_shared<ZCameraComponent>(ZCameraType::Perspective, glm::vec3(1.0f, 10.0f, 10.0f));
+```
+Several getters allow us to query some of the camera's properties. Two of the most common, needed by renderable game objects, are `ViewMatrix` and `ProjectionMatrix`:
+```c++
+    cameraComp->ViewMatrix();        // Returns a glm::mat4 view matrix
+    cameraComp->ProjectionMatrix();  // Returns a glm::mat4 projection matrix
+```
+As a bonus, we can set the camera movement style to either `ZCameraMovementStyle::Normal` or `ZCameraMovementStyle::Follow`, the latter giving us a damped follow camera effect.
+```c++
+    cameraComp->SetMovementStyle(ZCameraMovementStyle::Follow);
+```
 ## ZPhysicsComponent
 
 ## ZScriptComponent
