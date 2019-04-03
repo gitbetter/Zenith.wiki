@@ -26,7 +26,7 @@ An interesting property of processes is that we can chain them. Any child we att
 ```
 All Zenith processes, whether objects, components or other classes, contain a protected `id_` member, which should be set when the object is initialized. For this purpose, Zenith also provides an id sequence generator, which uses the STL mersenne twister implementation to generate pseudo-random number sequences for use as ids. More info is available in the ZIDSequence page.
 ```c++
-        // Set a unique id for every subclass instance of ZProcess.
-        // Append or prepend to this as you see fit and feel free to use your own RNG implementation.
-        id_ = ZEngine::IDSequence()->Next();
+    // Set a unique id for every subclass instance of ZProcess.
+    // Append or prepend to this as you see fit and feel free to use your own RNG implementation.
+    id_ = ZEngine::IDSequence()->Next();
 ```
