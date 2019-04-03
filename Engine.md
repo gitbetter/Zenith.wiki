@@ -1,8 +1,6 @@
 The **ZEngine** class is the heart and soul of the Zenith engine, hence its faithful name. It stores the constants and static subsystem instances used throughout the engine. All methods and properties are static members, so there’s no need to create a ZEngine instance. 
 
-The first thing to do when creating any Zenith game is to initialize the engine with a game instance and the desired window dimensions:
-    
-               ```c++ZEngine::Initialize(game, 1920, 1080)```
+The first thing to do when creating any Zenith game is to initialize the engine with a game instance and the desired window dimensions: ```c++ZEngine::Initialize(game, 1920, 1080)```
 
 This call initializes all the necessary engine subsystems and sets the current game instance. The game argument should be an STL shared pointer to a ZGame instance, which I will describe further down. 
 
