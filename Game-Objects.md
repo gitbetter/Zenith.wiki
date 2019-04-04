@@ -52,3 +52,10 @@ The sole argument to the constructor is a path to the HDRI image we would like t
 
 ## Lights
 
+Lights are also handled as game objects in Zenith because they share many of the same transformation properties that most other game objects have, and because, after all, real life light emanates from physical objects in the world. 
+
+The **ZLight** subclass is mostly used to hold light data, which is passed into shaders to perform lighting computations. The **ZLight** constructor optionally accepts a type as it’s parameter:
+```c++
+    ZLight pointLight(ZLightType::Point);
+```
+The different light types include `ZLightType::Point`, `ZLightType::Spot`, `ZLightType::Área` and `ZLightType::Hemisphere`.
