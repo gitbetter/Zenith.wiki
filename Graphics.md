@@ -108,4 +108,24 @@ If any of the PBR material properties is set, Zenith assumes a PBR material, and
 
 ## Shaders
 
+Zenith abstracts certain shader operations into the **ZShader** class which helps us create shaders, set uniforms and pass material and light information into the graphics pipeline.
 
+To create a shader, we simply construct a new one and call the `Initialize` method, passing in a vertex shader path, a fragment shader path and a geometry shader path:
+```c++
+    ZShader grassShader;
+    grassShader->Initialize(vertexPath, fragmentPath, geometryPath);
+```
+The geometry shader is optional, so the last parameter can be omitted if none is available.
+
+We can set shader uniforms with calls such as `SetFloat` and `SetMat4`:
+```c++
+    grassShader->SetFloat("grassDewAmount", 3.0f);
+    grassShader->SetMat4("modelMatrix", grassModelMatrix);
+```
+For a full listing of uniform setters, take a look at the **[ZShader](https://github.com/gitbetter/Zenith/blob/master/_Headers/Graphics/ZShader.hpp)** class declaration.
+
+Before using a shader, we must make sure to activate it using the `Activate` method. We can also pass in materials and lights to our shaders by calling the `Use` method with the appropriate parameter:
+```c++
+    grassShader->Use(gameLights);    // Passing in a map of lights
+    grassShader->Use(grassMaterial); // Passing in a raw ZMaterial pointer
+```
