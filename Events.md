@@ -10,8 +10,10 @@ A **ZEventAgent** is a carrier for all Zenith events. Events submitted to the **
 
 To register a listener with the event agent, we must create a callback delegate that we can pass in alongside the type of event we're registering. Zenith uses the stable [FastDelegate](https://github.com/dreamcat4/FastDelegate) implementation by Don Clugston to ease the pains of registering arbitrary callbacks with the event system. We create a delegate using the `ZEventDelegate` Zenith type:
 ```c++
-    ZEventDelegate callback(&someFunction);                 // We can pass in a global function...
-    ZEventDelegate classCallback(&SomeClass::SomeCallback); // ... or a static class method
+    // We can pass in a global function...
+    ZEventDelegate callback(&someFunction);
+    // ... or a static class method
+    ZEventDelegate classCallback(&SomeClass::SomeCallback);
 ```
 We can also utilize instance methods as callbacks by using the [FastDelegate](https://github.com/dreamcat4/FastDelegate) `MakeDelegate` function:
 ```c++
