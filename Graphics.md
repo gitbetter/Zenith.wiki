@@ -61,3 +61,6 @@ Meshes are the building blocks of our models. We can access the set of meshes of
     auto meshes = cube->Meshes();
 ```
 **ZMesh** is the base interface for all kinds of Zenith meshes. By far the most common **ZMesh** subclass is **ZMesh3D**, which is the skeleton of all 3D objects in our scenes. Zenith meshes are essentially just wrappers for vertex data, which is stored in **ZVertex3D** objects. These objects store vertex positions, texture coordinates, normal vectors, tangent vectors and bitangent vectors, which is passed through the graphics system and into shaders.
+
+## Materials
+
