@@ -59,6 +59,7 @@ The **ZLight** subclass is mostly used to hold light data, which is passed into 
     ZLight pointLight(ZLightType::Point);
 ```
 The different light types include `ZLightType::Point`, `ZLightType::Spot`, `ZLightType::Area` and `ZLightType::Hemisphere`.
+
 We can adjust the base and ambient colors of our light using the `components` member:
 ```c++
     ZLight areaLight(ZLightType::Area);
