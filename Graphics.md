@@ -31,3 +31,7 @@ The graphics system also includes a handy method to compute the tangents and bit
     ZEngine::Graphics()->ComputTangentBitangent(&v1, &v2, &v3);
 ```
 Where v1, v2 and v3 are three **ZVertex3D** instances that specify the three vertices of a triangle. The tangents and bitangents are stored within the **ZVertex3D** struct of each instance and passed along the graphics pipeline into any shaders that need them.
+
+## Models
+
+In order for game objects to be rendered on screen, we need to attach a [graphics component] to them and specify a model.
