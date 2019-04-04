@@ -54,7 +54,7 @@ It is also possible to create models using the static **ZModel** factory methods
 ```
 Optionally, we can also pass in a scale to the above calls to scale the initial model.
 
-Another useful static **ZModel** method is the `NewSkybox` method, which comes in two flavors. The first option accepts an image based lighting texture of type ZIBLTexture, and a list of paths to cubemap faces:
+Another useful static **ZModel** method is the `NewSkybox` method, which comes in two flavors. The first option accepts an image based lighting texture of type **ZIBLTexture**, and a list of paths to cubemap face images:
 ```c++
     auto skybox = ZModel::NewSkyBox(myIBLTexture, cubemapFaces);
 ```
