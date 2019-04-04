@@ -18,7 +18,7 @@ We can also add additional textures and shaders to the internal maps for each:
     ZEngine::Graphics()->AddTexture(texture);
     ZEngine::Graphics()->AddShader(shader);
 ```
-The corresponding maps acts as caches so that a given shader or texture is only loaded once, and looked up via the graphics system thereafter.
+The corresponding maps act as caches so that a given shader or texture is only loaded once, and looked up via the graphics system thereafter.
 
 When loading textures and shaders from a zof file (see the Zenith Object Format page), we can call the Load method with a **ZOFTree** pointer and let the graphics system do the necessary loading for us:
 ```c++
