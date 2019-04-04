@@ -49,3 +49,6 @@ The **ZSkybox** class is our skeleton for skyboxes, and we call it’s single ar
     auto skybox = std::make_shared<ZSkybox>(path);
 ```
 The sole argument to the constructor is a path to the HDRI image we would like to use as our skybox. The image is internally converted into a cube map and used as a texture to this particularly non-interactable game object.
+
+## Lights
+
