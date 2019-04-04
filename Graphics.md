@@ -35,3 +35,26 @@ Where v1, v2 and v3 are three **ZVertex3D** instances that specify the three ver
 ## Models
 
 In order for game objects to be rendered on screen, we need to attach a [graphics component](https://github.com/gitbetter/Zenith/wiki/Components#zgraphicscomponent) to them and specify a model. A model is a collection of renderable meshes. Zenith comes with a few primitive models that we can play with, but we can also load our own models authored in third party DCC applications.
+
+We can create a new model by calling the **ZModel** constructor. If we wish to load our own model, we can use the single argument constructor:
+```c++
+    auto model = std::make_shared<ZModel>(pathToModel);
+```
+We can also create one of the Zenith primitive models:
+```c++
+    auto model = std::make_shared<ZModel>(ZPrimitiveType::Sphere, glm::vec3(3.0f));
+```
+The second argument in the above call is optional and specifies the scale of the loaded model. There are several primitive types we can choose from, including `ZPrimitiveType::Sphere`, `ZPrimitiveType::Cube` and `ZPrimitiveType::Plane`. `ZPrimitiveType::Cylinder` and `ZPrimitiveType::Cone` are in development.
+
+It is also possible to create models using the static **ZModel** factory methods:
+```c++
+    auto sphere = ZModel::NewSpherePrimitive();
+    auto cube = ZModel::NewCubePrimitive();
+    auto plane = ZModel::NewPlanePrimitive();
+```
+Optionally, we can also pass in a scale to the above calls to scale the initial model.
+
+Another useful static **ZModel** method is the `NewSkybox` method, which comes in two flavors. The first option accepts an image based lighting texture of type ZIBLTexture, and a list of paths to cubemap faces:
+```c++
+    auto skybox = ZModel::NewSkyBox(myIBLTexture, cubemapFaces);
+```
