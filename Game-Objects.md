@@ -44,7 +44,7 @@ As described in the [Game](https://github.com/gitbetter/Zenith/wiki/Game) page, 
 
 Skyboxes are a special kind of game object in Zenith, even though not much is going on under the hood. Albeit, we must handle skyboxes differently than most other game objects. 
 
-The ZSkybox class defines a skybox, and we can call it’s constructor to create a new one:
+The **ZSkybox** class defines a skybox, and we can call it’s constructor to create a new one:
 ```c++
     auto skybox = std::make_shared<ZSkybox>(path);
 ```
