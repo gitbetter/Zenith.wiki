@@ -96,6 +96,16 @@ A second option is to author simple materials with the ZMaterialsProperty struct
     ZMaterial pbrMat(pbrProps);
     ZMaterial blinnPhongMat(blinnPhongProps);
 ```
+The **ZMaterial** class includes methods to set the mesh id, the material properties and to add additional textures. These are `SetMeshID`, `SetMaterialProperties` and `AddTexture`, respectively.
+
+We can also determine if a material is a PBR material by calling the `IsPBR` method:
+```c++
+    if (material->IsPBR()) {
+        // Do something PBR related
+    }
+```
+If any of the PBR material properties is set, Zenith assumes a PBR material, and the above call will be truthy.
 
 ## Shaders
+
 
