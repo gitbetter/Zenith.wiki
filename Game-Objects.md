@@ -39,3 +39,13 @@ As described in the [Game](https://github.com/gitbetter/Zenith/wiki/Game) page, 
 ```c++
     ZEngine::Game()->AddGameObject(gameObject);
 ```
+
+## Skyboxes
+
+Skyboxes are a special kind of game object in Zenith, even though not much is going on under the hood. Albeit, we must handle skyboxes differently than most other game objects. 
+
+The ZSkybox class defines a skybox, and we can call it’s constructor to create a new one:
+```c++
+    auto skybox = std::make_shared<ZSkybox>(path);
+```
+The sole argument to the constructor is a path to the HDRI image we would like to use as our skybox. The image is internally converted into a cube map and used as a texture to this particularly non-interactable game object.
