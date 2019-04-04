@@ -6,7 +6,7 @@ Events also include a timestamp property that can be queried with the `TimeStamp
 
 ## ZEventAgent
 
-A **ZEventAgent** is a carrier for all Zenith events. Events submitted to the **ZEventAgent** are sent to all registered listeners interested in that particular event. This is indeed akin to the [Observer pattern](https://en.wikipedia.org/wiki/Observer_pattern), in case you're drawing the parallel. 
+A **ZEventAgent** is a carrier for all Zenith events. Events submitted to the **ZEventAgent** are sent to all registered listeners interested in that particular event. This is indeed akin to the [Observer pattern](https://en.wikipedia.org/wiki/Observer_pattern), in case you've drawn the parallel. 
 
 To register a listener with the event agent, we must create a callback delegate that we can pass in alongside the type of event we're registering. Zenith uses the stable [FastDelegate](https://github.com/dreamcat4/FastDelegate) implementation by Don Clugston to ease the pains of registering arbitrary callbacks with the event system. We create a delegate using the `ZEventDelegate` Zenith type:
 ```c++
