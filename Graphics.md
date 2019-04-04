@@ -25,3 +25,9 @@ When loading textures and shaders from a zof file (see the Zenith Object Format 
     ZEngine::Graphics()->Load(treeNode);
 ```
 This method is implicitly called when parsing a zof file using the ZEngine::LoadZOF static method, so it is seldom necessary to call it ourselves.
+
+The graphics system also includes a handy method to compute the tangents and bitangents of a set of vertices if the need arises:
+```c++
+    ZEngine::Graphics()->ComputTangentBitangent(&v1, &v2, &v3);
+```
+Where v1, v2 and v3 are three ZVertex3D instances that specify the three vertices of a triangle. The tangents and bitangents are stored within the ZVertex3D struct of each instance and passed along the graphics pipeline into any shaders that need them.
