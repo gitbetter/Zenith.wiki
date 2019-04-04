@@ -2,4 +2,4 @@
 
 **Some conventions first.** If a "list" is mentioned, it is assumed we are talking about the C++ STL vector implementation. If a "map" is mentioned, we usually mean a C++ STL map where the key is some string id and the value is relevant to the object(s) in the topic being discussed. Zenith makes extensive use of the [Standard Template Library](https://en.wikipedia.org/wiki/Standard_Template_Library), so in case otherwise stated, assume that any high level descriptions of data structures or algorithms adhere to STL classes.
 
-So keep reading to get more acquainted with Zenith. This wiki will remain updated as engine development progresses. Enjoy and Godspeed.
+Keep reading to get more acquainted with Zenith. This wiki will remain updated as engine development progresses. Enjoy and Godspeed.
