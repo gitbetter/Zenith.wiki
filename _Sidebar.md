@@ -13,6 +13,8 @@
 
 [Scripting](https://github.com/gitbetter/Zenith/wiki/Scripting)
 
+[UI](https://github.com/gitbetter/Zenith/wiki/UI)
+
 [Graphics](https://github.com/gitbetter/Zenith/wiki/Graphics)
 
 [Zenith Object Format](https://github.com/gitbetter/Zenith/wiki/Zenith-Object-Format)
