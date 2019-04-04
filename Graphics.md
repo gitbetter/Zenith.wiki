@@ -7,3 +7,21 @@ A draw call can be processed by calling the Draw method, which takes in a map of
     ZEngine::Graphics()->Draw(gameObjectMap, lightsMap, 0.67f);
 ```
 The frame mix is an interpolation factor that is used to interpolate object positions and orientations between frames so that we don’t get any spurious jumps, which may happen if the physics system updates object transforms much faster than the graphics system can render the objects. It is not necessary to call Draw directly, as it is an included call within the game loop processing, but it is instructive in knowing the graphics system operations.
+
+We can query certain useful properties of the graphics system, including a map of all currently loaded textures, as well as a corresponding map for shaders:
+```c++
+    auto textures = ZEngine::Graphics()->Textures();
+    auto shaders = ZEngine::Graphics()->Shaders();
+```
+We can also add additional textures and shaders to the internal maps for each:
+```c++
+    ZEngine::Graphics()->AddTexture(texture);
+    ZEngine::Graphics()->AddShader(shader);
+```
+The corresponding maps acts as caches so that a given shader or texture is only loaded once, and looked up via the graphics system thereafter.
+
+When loading textures and shaders from a zof file (see the Zenith Object Format page), we can call the Load method with a **ZOFTree** pointer and let the graphics system do the necessary loading for us:
+```c++
+    ZEngine::Graphics()->Load(treeNode);
+```
+This method is implicitly called when parsing a zof file using the ZEngine::LoadZOF static method, so it is seldom necessary to call it ourselves.
