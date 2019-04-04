@@ -1,6 +1,6 @@
 ## Overview
 
-The **ZGraphics** subsystem is responsible for anything and everything to do with rendering objects on the screen. The graphics subsystem, as well as most other Zenith subsystems, use the [strategy pattern](https://en.wikipedia.org/wiki/Strategy_pattern) to allow the systems to be modular, so we can easily swap in different implementations for a given subsystem.
+The **ZGraphics** subsystem is responsible for anything and everything to do with rendering objects on the screen. The graphics subsystem, as well as most other Zenith subsystems, use the [strategy pattern](https://en.wikipedia.org/wiki/Strategy_pattern) to allow the systems to be modular, so we can easily swap in different implementations for a given subsystem. Take a look at the [ZGraphicsStrategy](https://github.com/gitbetter/Zenith/blob/master/_Headers/Graphics/Strategies/ZGraphicsStrategy.hpp) class declaration to get a feel for some of the operations available in the graphics system.
 
 A draw call can be processed by calling the `Draw` method, which takes in a map of game objects as it’s first parameter, a map of game lights as it’s second, and the frame mix as it’s third. 
 ```c++
@@ -63,6 +63,38 @@ Meshes are the building blocks of our models. We can access the set of meshes of
 **ZMesh** is the base interface for all kinds of Zenith meshes. By far the most common **ZMesh** subclass is **ZMesh3D**, which is the skeleton of all 3D objects in our scenes. Zenith meshes are essentially just wrappers for vertex data, which is stored in **ZVertex3D** objects. These objects store vertex positions, texture coordinates, normal vectors, tangent vectors and bitangent vectors, which is passed through the graphics system and into shaders.
 
 ## Materials
+
+No model is comely and complete without some attached materials. In Zenith, we can use the **ZMaterial** class to specify materials. We can load external textures into a **ZMaterial** instance, and we can also create our own simple materials within the engine by passing in a **ZMaterialProperties** struct instead.
+
+To load our own textures we use our graphic strategy's `LoadTexure` method. This first parameter is filename and the second the directory path. Optionally, you can pass in the full path as the first argument and an empty string as the second:
+```c++
+    ZTexture texture = ZEngine::Graphics()->Strategy()->LoadTexture("path/to/my/texture", "");
+```
+An optional third argument is a boolean that specifies whether we are loading an HDRI texture or not. This defaults to false. An optional fourth argument is a boolean that specifies whether or not we'd like to vertically flip our texture (in case it is upside down), and also defaults to false.
+
+After loading any number of textures, we can store them in a list and pass this in to the **ZMaterial** constructor to create a texture based material:
+```c++
+    ZMaterial material(myTextures);
+```
+
+A second option is to author simple materials with the ZMaterialsProperty struct. This struct contains an `albedo` field for the base color of the material. If we are using a PBR workflow, we can set the PBR properties of our struct: `metallic`, `roughness` and `ao` (ambient occlusion). Otherwise, we can set the standard Blinn-Phong properties: `emission`, `diffuse`, `ambient`, `specular` and `shininess`. Here's an example of two materials for both cases:
+```c++
+    ZMaterialProperty pbrProps, blinnPhongProps;
+    pbrProps.albedo = blinnPhongProps.albedo = glm::vec4(0.53f, 0.78f, 0.51f, 1.0f);
+
+    pbrProps.metallic = 0.7f;
+    pbrProps.roughness = 0.4f;
+    pbrProps.ao = 0.2f;
+
+    blinnPhongProps.emission = 0.f;
+    blinnPhongProps.diffuse = 0.5f;
+    blinnPhongProps.ambiend = 0.2f;
+    blinnPhongProps.specular = 0.8f;
+    blinnPhongProps.shininess = 5.f;
+
+    ZMaterial pbrMat(pbrProps);
+    ZMaterial blinnPhongMat(blinnPhongProps);
+```
 
 ## Shaders
 
