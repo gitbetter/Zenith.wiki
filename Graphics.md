@@ -66,11 +66,11 @@ Meshes are the building blocks of our models. We can access the set of meshes of
 
 No model is comely and complete without some attached materials. In Zenith, we can use the **ZMaterial** class to specify materials. We can load external textures into a **ZMaterial** instance, and we can also create our own simple materials within the engine by passing in a **ZMaterialProperties** struct instead.
 
-To load our own textures we use our graphic strategy's `LoadTexure` method. This first parameter is filename and the second the directory path. Optionally, you can pass in the full path as the first argument and an empty string as the second:
+To load our own textures we use our graphic strategy's `LoadTexure` method. The first parameter is the file name and the second the directory path. Optionally, you can pass in the full path as the first argument and an empty string as the second:
 ```c++
     ZTexture texture = ZEngine::Graphics()->Strategy()->LoadTexture("path/to/my/texture", "");
 ```
-An optional third argument is a boolean that specifies whether we are loading an HDRI texture or not. This defaults to false. An optional fourth argument is a boolean that specifies whether or not we'd like to vertically flip our texture (in case it is upside down), and also defaults to false.
+An optional third argument is a boolean that specifies whether we are loading an HDRI texture or not. This defaults to false. An optional fourth argument is also a boolean that specifies whether or not we'd like to vertically flip our texture (in case it is upside down), and also defaults to false.
 
 After loading any number of textures, we can store them in a list and pass this in to the **ZMaterial** constructor to create a texture based material:
 ```c++
