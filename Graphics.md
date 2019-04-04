@@ -56,5 +56,10 @@ Optionally, we can also pass in a scale to the above calls to scale the initial 
 
 Another useful static **ZModel** method is the `NewSkybox` method, which comes in two flavors. The first option accepts an image based lighting texture of type **ZIBLTexture**, and a list of paths to cubemap face images:
 ```c++
-    auto skybox = ZModel::NewSkyBox(myIBLTexture, cubemapFaces);
+    ZIBLTexture iblTexture;
+    auto skybox = ZModel::NewSkyBox(iblTexture, cubemapFaces);
+```
+The second option is similar. It accepts as it’s first argument a path to an HDRI map. It’s second argument is the **ZIBLTexture** data:
+```c++
+    ZModel::NewSkybox(hdriMap, iblTexture);
 ```
