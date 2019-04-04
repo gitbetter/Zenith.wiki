@@ -20,14 +20,14 @@ We can also add additional textures and shaders to the internal maps for each:
 ```
 The corresponding maps act as caches so that a given shader or texture is only loaded once, and looked up via the graphics system thereafter.
 
-When loading textures and shaders from a zof file (see the Zenith Object Format page), we can call the Load method with a **ZOFTree** pointer and let the graphics system do the necessary loading for us:
+When loading textures and shaders from a zof file (see the [Zenith Object Format](https://github.com/gitbetter/Zenith/wiki/Zenith-Object-Format) page), we can call the `Load` method with a **ZOFTree** pointer and let the graphics system do the necessary loading for us:
 ```c++
     ZEngine::Graphics()->Load(treeNode);
 ```
-This method is implicitly called when parsing a zof file using the ZEngine::LoadZOF static method, so it is seldom necessary to call it ourselves.
+This method is implicitly called when parsing a zof file using the `ZEngine::LoadZOF` static method, so it is seldom necessary to call it ourselves.
 
 The graphics system also includes a handy method to compute the tangents and bitangents of a set of vertices if the need arises:
 ```c++
     ZEngine::Graphics()->ComputTangentBitangent(&v1, &v2, &v3);
 ```
-Where v1, v2 and v3 are three ZVertex3D instances that specify the three vertices of a triangle. The tangents and bitangents are stored within the ZVertex3D struct of each instance and passed along the graphics pipeline into any shaders that need them.
+Where v1, v2 and v3 are three **ZVertex3D** instances that specify the three vertices of a triangle. The tangents and bitangents are stored within the **ZVertex3D** struct of each instance and passed along the graphics pipeline into any shaders that need them.
