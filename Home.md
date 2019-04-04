@@ -1,1 +1,5 @@
-**Zenith** is extensible, free and ready to be tinkered with, so we're glad you're here. Take a look at the [main.cpp](https://github.com/gitbetter/Zenith/blob/master/_Source/main.cpp) file to get a feel for how the engine life cycle works. Keep reading to get even more acquainted with Zenith. This wiki will remain updated as engine development progresses. Enjoy and Godspeed.
+**Zenith** is extensible, free and ready to be tinkered with, so we're glad you're here. Take a look at the [main.cpp](https://github.com/gitbetter/Zenith/blob/master/_Source/main.cpp) file to get a feel for how the engine life cycle works.
+
+Some conventions first. If a "list" is mentioned, it is assumed we are talking about the C++ STL vector implementation. If a "map" is mentioned, we usually mean a C++ STL map where the key is some string id and the value is relevant to the object(s) in the topic being discussed. Zenith makes extensive use of the Standard Template Library, so in case otherwise stated, assume that any high level descriptions of data structures or algorithms adhere to STL classes.
+
+So keep reading to get more acquainted with Zenith. This wiki will remain updated as engine development progresses. Enjoy and Godspeed.
