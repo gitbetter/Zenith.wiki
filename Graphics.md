@@ -53,3 +53,11 @@ It is also possible to create models using the static **ZModel** factory methods
     auto plane = ZModel::NewPlanePrimitive();
 ```
 Optionally, we can also pass in a scale to the above calls to scale the initial model.
+
+## Meshes
+
+Meshes are the building blocks of our models. We can access the set of meshes of a model by calling the model’s `Meshes` getter, which returns a map of meshes:
+```c++
+    auto meshes = cube->Meshes();
+```
+**ZMesh** is the base interface for all kinds of Zenith meshes. By far the most common **ZMesh** subclass is **ZMesh3D**, which is the skeleton of all 3D objects in our scenes. 
