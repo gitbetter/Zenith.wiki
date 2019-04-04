@@ -34,4 +34,4 @@ Where v1, v2 and v3 are three **ZVertex3D** instances that specify the three ver
 
 ## Models
 
-In order for game objects to be rendered on screen, we need to attach a [graphics component](https://github.com/gitbetter/Zenith/wiki/Components#zgraphicscomponent) to them and specify a model. A model is a collection of renderable meshes. Zenith comes with a few primitive models that we can play with. We can also load our own models authored in third party DCC applications.
+In order for game objects to be rendered on screen, we need to attach a [graphics component](https://github.com/gitbetter/Zenith/wiki/Components#zgraphicscomponent) to them and specify a model. A model is a collection of renderable meshes. Zenith comes with a few primitive models that we can play with, but we can also load our own models authored in third party DCC applications.
