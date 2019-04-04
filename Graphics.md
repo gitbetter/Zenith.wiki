@@ -79,13 +79,14 @@ After loading any number of textures, we can store them in a list and pass this 
 
 A second option is to author simple materials with the ZMaterialsProperty struct. This struct contains an `albedo` field for the base color of the material. If we are using a PBR workflow, we can set the PBR properties of our struct: `metallic`, `roughness` and `ao` (ambient occlusion). Otherwise, we can set the standard Blinn-Phong properties: `emission`, `diffuse`, `ambient`, `specular` and `shininess`. Here's an example of two materials for both cases:
 ```c++
-    ZMaterialProperty pbrProps, blinnPhongProps;
-    pbrProps.albedo = blinnPhongProps.albedo = glm::vec4(0.53f, 0.78f, 0.51f, 1.0f);
-
+    ZMaterialProperty pbrProps;
+    pbrProps.albedo = glm::vec4(0.23f, 0.83f, 0.1f, 1.f);
     pbrProps.metallic = 0.7f;
     pbrProps.roughness = 0.4f;
     pbrProps.ao = 0.2f;
 
+    ZMaterialProperty blinnPhongProps;
+    blinnPhongProps.albedo = glm::vec4(0.53f, 0.78f, 0.51f, 1.0f);
     blinnPhongProps.emission = 0.f;
     blinnPhongProps.diffuse = 0.5f;
     blinnPhongProps.ambiend = 0.2f;
