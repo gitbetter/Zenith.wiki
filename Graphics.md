@@ -61,5 +61,5 @@ Another useful static **ZModel** method is the `NewSkybox` method, which comes i
 ```
 The second option is similar. It accepts as it’s first argument a path to an HDRI map. It’s second argument is the **ZIBLTexture** data:
 ```c++
-    ZModel::NewSkybox(hdriMap, iblTexture);
+    auto skybox = ZModel::NewSkybox(hdriMap, iblTexture);
 ```
