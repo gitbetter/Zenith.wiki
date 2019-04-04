@@ -10,8 +10,8 @@ The frame mix is an interpolation factor that is used to interpolate object posi
 
 We can query certain useful properties of the graphics system, including a map of all currently loaded textures, as well as a corresponding map for shaders:
 ```c++
-    auto textures = ZEngine::Graphics()->Textures();
-    auto shaders = ZEngine::Graphics()->Shaders();
+    auto& textures = ZEngine::Graphics()->Textures();
+    auto& shaders = ZEngine::Graphics()->Shaders();
 ```
 We can also add additional textures and shaders to the internal maps for each:
 ```c++
