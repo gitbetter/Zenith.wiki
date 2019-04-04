@@ -13,7 +13,7 @@
 
 [Scripting](https://github.com/gitbetter/Zenith/wiki/Scripting)
 
-[UI](https://github.com/gitbetter/Zenith/wiki/UI)
+[User Interface](https://github.com/gitbetter/Zenith/wiki/UI)
 
 [Graphics](https://github.com/gitbetter/Zenith/wiki/Graphics)
 
