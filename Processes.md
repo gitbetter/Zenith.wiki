@@ -6,7 +6,7 @@ Upon creating a **ZProcess** pointer, we can attach it to the engine process run
 ```c++
     ZEngine::ProcessRunner()->AttachProcess(process);
 ```
-Take a look at the **[ZProcessRunner](#zprocessrunner)** section for more information on the process runner implementation.
+Take a look at the [Process Runner](#process-runner) section for more information on the process runner implementation.
 
 We can query the state of a process using some of the provided helper methods:
 ```c++
@@ -33,7 +33,7 @@ All Zenith processes, whether objects, components or other classes, contain a pr
     id_ = ZEngine::IDSequence()->Next();
 ```
 
-## ZProcessRunner
+## Process Runner
 
 **ZProcessRunner** is a subsystem that initialized by the engine. It is responsible for updating and handling **ZProcess** objects.
 
