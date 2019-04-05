@@ -45,6 +45,5 @@ If necessary, we can flush the cache using the `Flush` method:
 ```c++
     ZEngine::ResourceCache()->Flush();
 ```
-## Resource Handles
-
 ## Resource Files
+## Resource Handles
