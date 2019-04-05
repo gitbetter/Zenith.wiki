@@ -45,5 +45,10 @@ If necessary, we can flush the cache using the `Flush` method:
 ```c++
     ZEngine::ResourceCache()->Flush();
 ```
+
 ## Resource Files
+
+Resource files are asset containers. They bundle our assets and may or may not compress them into a compact, game-ready format. New resource files can be defined by subclassing the **ZResourceFile** interface and overriding the appropriate methods. Zenith currently uses ZIP files as the primary engine resource file. Take a look at **[ZZipFile](https://github.com/gitbetter/Zenith/blob/master/_Headers/ResourceCache/ResourceFiles/ZZipFile.hpp)** to get a feel for how resource files are implemented.
+
+
 ## Resource Handles
