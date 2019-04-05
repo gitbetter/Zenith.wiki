@@ -9,5 +9,23 @@ We can add UI elements with the `AddElement` and `AddElements` methods. The firs
     ZEngine::UI()->AddElement(button);
     ZEngine::UI()->AddElements({panel1, panel2, panel3});
 ```
-
+We can use the UI system to register external font's with the engine, mostly for use by **ZUIText** elements:
+```c++
+    ZEngine::UI()->RegisterFont("Assets/Fonts/roboto.ttf");
+```
+Certain getters might be of use:
+```c++
+    // Get the ZUICursor if one is set
+    ZEngine::UI()->Cursor();
+    // Get a map of all top level UI elements
+    ZEngine::UI()->Elements(); 
+    // The shader we use to draw text elements
+    ZEngine::UI()->TextShader();
+    // The shader we use to draw most other UI elements
+    ZEngine::UI()->UIShader(); 
+```
+We can also use the templated FindElement method to find a UI element of a certain type, passing in the object id as the sole parameter:
+```
+    auto backgroundImage = ZEngine::UI()->FindElement<ZUIImage>("ZUI_15");
+```
 ## UI Elements
