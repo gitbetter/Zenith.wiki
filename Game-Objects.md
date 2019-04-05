@@ -56,7 +56,7 @@ The **ZSkybox** class is our skeleton for skyboxes, and we call it’s single ar
 ```
 The sole argument to the constructor is a path to the HDRI image we would like to use as our skybox. The image is internally converted into a cube map and used as a texture to this particularly non-interactable game object.
 
-After creating our skybox, we can set it up for our game by using the **ZGame** `SetSkybox` method:
+After creating our skybox, we can set it up for our game by using the **[ZGame](https://github.com/gitbetter/Zenith/wiki/Game)** `SetSkybox` method:
 ```c++
     ZEngine::Game()->SetSkybox(skybox);
 ```
