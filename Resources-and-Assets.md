@@ -14,4 +14,33 @@ This class, along with the **ZResourceCache**, itself an engine subsystem, allow
 ```
 This will load the resource into main memory if it wasn't already there, but will otherwise fetch the cached resource, which is much faster than going out to disk every time. The above will return a **[ZResourceHandle](#resource-handles)** pointer, described in more detail below.
 
+We can register our own resource loaders with the system to load the resources we are expecting. In order to do this, we must subclass the **ZResourceLoader** interface and override the relevant methods. Take a look at the [currently available loaders](https://github.com/gitbetter/Zenith/tree/master/_Headers/ResourceCache/ResourceLoaders) to get a feel for how this should be done. Once we have our resource loader, we can register it with the `AddResourceLoader` method:
+```c++
+    std::shared_ptr<MyResourceLoaderType> myLoader;
+    // ... Do your loader initialization ...
+    ZEngine::ResourceCache()->RegisterLoader(myLoader);
+```
+The resource system is abstract and capable enough to handle many different types of resource files. Have a look at the section on [Resource Files](#resource-files) for more information. We can create our own resource files using the ZResourceFile interface, and add as many as we want to the resource cache:
+```c++
+    std::shared_ptr<MyResourceFile> bundle;
+    // Initialize the resource file...
+    ZEngine::ResourceCache()->RegisterResourceFile(bundle);
+```
+At any time we can set the active resource file with a call to `SetActiveResourceFile`:
+```c++
+    ZEngine::ResourceCache()->SetActiveResourceFile(bundle);
+```
+
+We can preload certain assets of a particular resource file into memory using the `Preload` method. This is useful for pinch point or level chunking:
+```c++
+    ZEngine::ResourceCache()->Preload(pattern, &myProgressCallback);
+```
+The first argument is a regular expression pattern to match file names against, and the second is a function pointer to a progress callback, so we can see how much has been loaded so far. It might be useful to have separate folders for different levels or pinch points within a resource file, and use the folder paths as the pattern to match against:
+```c++
+    ZEngine::ResourceCache()->Preload("Assets/Level1/.*", &myProgressCallback);
+```
+Note that the `Preload` method is still experimental and under development.
+
 ## Resource Handles
+
+## Resource Files
