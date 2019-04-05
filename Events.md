@@ -4,7 +4,7 @@ Zenith features an extensible event system that works across engine subsystems a
 
 Events also include a timestamp property that can be queried with the `TimeStamp` method. This timestamp is set when the event is initially fired, to indicate the time of the event.
 
-## ZEventAgent
+## Event Agent
 
 A **ZEventAgent** is a carrier for all Zenith events. Events submitted to the **ZEventAgent** are sent to all registered listeners interested in that particular event. This is indeed akin to the [Observer pattern](https://en.wikipedia.org/wiki/Observer_pattern), in case you've drawn the parallel. 
 
