@@ -9,7 +9,7 @@ We can add UI elements with the `AddElement` and `AddElements` methods. The firs
     ZEngine::UI()->AddElement(button);
     ZEngine::UI()->AddElements({panel1, panel2, panel3});
 ```
-We can use the UI system to register external font's with the engine, mostly for use by **ZUIText** elements:
+We can use the UI system to register external font's with the engine, mostly for use by **[ZUIText](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUIText.hpp)** elements:
 ```c++
     ZEngine::UI()->RegisterFont("Assets/Fonts/roboto.ttf");
 ```
