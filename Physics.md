@@ -43,3 +43,10 @@ Zenith allows us to register forces on objects. There are several predefined for
 
 **[ZBungeeForce](https://github.com/gitbetter/Zenith/blob/master/_Headers/Physics/Forces/ZBungeeForce.hpp)**
 
+The physics system contains a force registry that allows us to register forces with individual game objects. This is the primary way to make game objects react to different forces. We can access the force registry with the `Registry` method, which is of type **ZObjectForceRegistry**. We can then call the `Add` method, passing in a raw game object pointer and a raw force object pointer, to register that force with that game object:
+```c++
+    ZGameObject gameObject;
+    ZGravityForce gravity(-20.0f);
+    ZEngine::Physics()->Registry()->Add(&gameObject, &gravity);
+```
+Internally, the physics system will take care of updating the game objects by applying the registered forces on every physics step.
