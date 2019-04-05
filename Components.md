@@ -7,7 +7,8 @@ We initialize any ZComponent by calling it’s corresponding `Initialize` method
     auto comp = std::make_shared<ZComponent>();
     auto anotherComp = std::make_shared<ZComponent>();
     comp->Initialize(node);
-    anotherComp->Initialize();   // Subclasses may overload Initialize with different argument lists
+    // Subclasses may overload Initialize with different argument lists
+    anotherComp->Initialize();
 ```
 These components can then be added to game objects, as described in the Game Objects page
 ```c++
