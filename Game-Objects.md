@@ -56,6 +56,10 @@ The **ZSkybox** class is our skeleton for skyboxes, and we call it’s single ar
 ```
 The sole argument to the constructor is a path to the HDRI image we would like to use as our skybox. The image is internally converted into a cube map and used as a texture to this particularly non-interactable game object.
 
+After creating our skybox, we can set it up for our game by using the **ZGame** `SetSkybox` method:
+```c++
+    ZEngine::Game()->SetSkybox(skybox);
+```
 ## Lights
 
 Lights are also handled as game objects in Zenith because they share many of the same transformation properties that most other game objects have, and because, after all, real life light emanates from physical objects in the world. 
