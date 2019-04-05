@@ -13,7 +13,7 @@ We can use the UI system to register external font's with the engine, mostly for
 ```c++
     ZEngine::UI()->RegisterFont("Assets/Fonts/roboto.ttf");
 ```
-If we have a **ZUICursor** we'd like to use, it would be best to use the `SetCursor` method to ensure that it is internally drawn above other UI elements:
+If we have a **[ZUICursor](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUICursor.hpp)** we'd like to use, it would be best to use the `SetCursor` method to ensure that it is internally drawn above other UI elements:
 ```c++
     ZEngine::UI()->SetCursor(myCursor);
 ```
@@ -75,16 +75,16 @@ Two other methods of interest are the `TrySelect` and `Contains` methods. `Conta
 
 Zenith comes with a few ready to use UI elements:
 
-[ZUIText](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUIText.hpp)
+**[ZUIText](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUIText.hpp)**
 
-[ZUIButton](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUIButton.hpp)
+**[ZUIButton](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUIButton.hpp)**
 
-[ZUICheckbox](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUICheckBox.hpp)
+**[ZUICheckbox](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUICheckBox.hpp)**
 
-[ZUIImage](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUIImage.hpp)
+**[ZUIImage](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUIImage.hpp)**
 
-[ZUICursor](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUICursor.hpp)
+**[ZUICursor](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUICursor.hpp)**
 
-[ZUIPanel](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUIPanel.hpp)
+**[ZUIPanel](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUIPanel.hpp)**
 
-[ZUIListPanel](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUIListPanel.hpp)
+**[ZUIListPanel](https://github.com/gitbetter/Zenith/blob/master/_Headers/UI/Elements/ZUIListPanel.hpp)**
