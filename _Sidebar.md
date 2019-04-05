@@ -17,6 +17,8 @@
 
 [Graphics](https://github.com/gitbetter/Zenith/wiki/Graphics)
 
+[Physics](https://github.com/gitbetter/Zenith/wiki/Physics)
+
 [Input](https://github.com/gitbetter/Zenith/wiki/Input)
 
 [Windowing](https://github.com/gitbetter/Zenith/wiki/Windowing)
