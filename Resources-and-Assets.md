@@ -50,5 +50,6 @@ If necessary, we can flush the cache using the `Flush` method:
 
 Resource files are asset containers. They bundle our assets and may or may not compress them into a compact, game-ready format. New resource files can be defined by subclassing the **ZResourceFile** interface and overriding the appropriate methods. Zenith currently uses ZIP files as the primary engine resource file. Take a look at **[ZZipFile](https://github.com/gitbetter/Zenith/blob/master/_Headers/ResourceCache/ResourceFiles/ZZipFile.hpp)** to get a feel for how resource files work.
 
+Most resource file methods are of little consequence to use, as the resource files are mostly managed internally by the resource cache itself. It may be useful to query the name of the resource file using the `Name` method, or to query the number of resources in the resource file using the `ResourceCount` method.
 
 ## Resource Handles
