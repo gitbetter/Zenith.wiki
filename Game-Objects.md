@@ -34,7 +34,7 @@ Zenith follows an entity-component model, and therefore makes it trivial to mani
 Assuming we have previously defined and initialized a camera component pointer, we can do the following:
 ```c++
     gameObject->AddComponent(cameraComponent);
-    auto cameraComp = gameObject->FindComponent<ZCameraComponent>();   // Returns the camera component just added
+    auto cameraComp = gameObject->FindComponent<ZCameraComponent>();
     gameObject->RemoveComponent<ZCameraComponent>();
 ```
 As described in the [Game](https://github.com/gitbetter/Zenith/wiki/Game) page, we must subsequently add this game object to the current game so that it renders and updates as expected.
