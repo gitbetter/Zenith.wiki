@@ -51,6 +51,18 @@ We can set the size, position and rotation of the element relative to it's curre
 
 We can use `Hide`, `Show`, `Enable`, `Disable`, `Select` and `Deselect` to set the corresponding element states.
 
-Adding child elements is trivial, as all we need to do is call `AddChild` and pass in a shared pointer to another UI element. Removing a child should be second nature.
+Adding child elements is trivial, as all we need to do is call `AddChild` and pass in a shared pointer to another UI element. Removing a child should be second nature:
+```c++
+    std::shared_ptr<ZUIButton> button(new ZUIButton);
+    element->AddChild(button);
+    element->RemoveChild(button);
+```
 
 Two other methods of interest are the `TrySelect` and `Contains` methods. `Contains` simply checks whether the provided position lies within the element. `TrySelect` attempts to select the element at a given position by using the position to call `Contains`, also checking if the element is enabled. If both conditions pass, the element is selected.
+```c++
+    glm::vec3 position(155.0f, 10.0f, 0.0f);
+    if (element->Contains(position)) {
+        // Do some nice hit detection stuff here
+    }
+    anotherElement->TrySelect(position); // Might or might not select the element
+```
