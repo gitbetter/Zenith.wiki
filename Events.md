@@ -19,7 +19,7 @@ We can also utilize instance methods as callbacks by using the [FastDelegate](ht
 ```c++
     ZEventDelegate callback = MakeDelegate(this, &MyClass::MyInstanceMethod);
 ```
-The first argument is a pointer to the class instance, and the second the actual method we wish to use. All registered listener functions should accept an STL shared pointer to a **ZEvent** as their sole argument.
+The first argument is a pointer to the class instance, and the second the actual method we wish to use. All registered listener functions should accept a pointer to a **ZEvent** as their sole argument.
 
 With our newfound knowledge of ZEventDelegates, we can now register callbacks for events. To do this, we simply pass in the delegate and event type to the event agent's `AddListener` method. Remember that an event agent is created as a subsystem on engine initialization, so there is no need to create a new one.
 ```c++
