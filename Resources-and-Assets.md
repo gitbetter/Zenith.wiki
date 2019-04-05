@@ -20,7 +20,7 @@ We can register our own resource loaders with the system to load the resources w
     // ... Do your loader initialization ...
     ZEngine::ResourceCache()->RegisterLoader(myLoader);
 ```
-The resource system is abstract and capable enough to handle many different types of resource files. Have a look at the section on [Resource Files](#resource-files) for more information. We can create our own resource files using the ZResourceFile interface, and add as many as we want to the resource cache:
+The resource system is abstract and capable enough to handle many different types of resource files. Have a look at the section on [Resource Files](#resource-files) for more information. We can create our own resource files using the **ZResourceFile** interface, and add as many as we want to the resource cache:
 ```c++
     std::shared_ptr<MyResourceFile> bundle;
     // Initialize the resource file...
