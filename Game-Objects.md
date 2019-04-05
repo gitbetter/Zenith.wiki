@@ -2,7 +2,7 @@
 
 A **ZGameObject** is the central point of focus in any Zenith game. It defines game objects that can be placed and manipulated in the world, whether they are visible or not. It is a subclass of **ZProcess**, described in the Process page.
 
-We can create a game object simply by calling the `ZGameObject` constructor, preferably using an STL smart pointer:
+We can create a game object simply by calling the `ZGameObject` constructor, preferably using a pointer, as most objects in Zenith are stored this way:
 ```c++
     auto gameObject = std::make_shared<ZGameObject>();
 ```
