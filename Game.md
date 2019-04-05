@@ -2,7 +2,7 @@
 
 If the **[ZEngine](https://github.com/gitbetter/Zenith/wiki/Engine)** is the heart and soul of a Zenith application, the **ZGame** is the circulatory system. It is responsible for running the main, high-level game loop, and keeps track of game objects, cameras, lights and the game's skybox. 
 
-All Zenith objects are handled using STL smart pointers, so creating a new **ZGame** instance is a trivial task:
+All Zenith objects are handled using pointers, so creating a new **ZGame** instance is a trivial task:
 ```c++
     auto game = std::make_shared<ZGame>();
 ```
