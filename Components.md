@@ -99,6 +99,6 @@ We can query any of the set properties with a corresponding getter. We can also 
     physicsComp->AddForceAtPoint(force, point); // both force and point are glm::vec3 types
     physicsComp->AddTorque(torque); // also takes in a glm::vec3
 ```
-Take a look at the [Physics]() page for more info on how to work with physics in Zenith. 
+Take a look at the [Physics](https://github.com/gitbetter/Zenith/wiki/Physics) page for more info on how to work with physics in Zenith. 
 ## ZScriptComponent
  **UNDER ACTIVE DEVELOPMENT**
