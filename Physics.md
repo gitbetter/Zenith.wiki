@@ -23,3 +23,4 @@ If we'd like to visually debug a collision mesh, we can toggle `DebugDraw` in ou
     ZEngine::Physics()->DebugDraw();
     // ... Some more rendering stuff happens
 ```
+An concrete example of this can be seen [here](https://github.com/gitbetter/Zenith/blob/5daf69d71a821b3c86595010579633d27c511c85/_Source/Core/ZGame.cpp#L90).
