@@ -1,3 +1,25 @@
 ## Overview
 
-As mentioned in the **[ZPhysicsComponent](https://github.com/gitbetter/Zenith/wiki/Components#zphysicscomponent)** section, Zenith currently uses the [Bullet Physics](https://github.com/bulletphysics/bullet3) library as it's primary physics implementation.
+As mentioned in the **[ZPhysicsComponent](https://github.com/gitbetter/Zenith/wiki/Components#zphysicscomponent)** section, Zenith currently uses the [Bullet Physics](https://github.com/bulletphysics/bullet3) library as it's primary physics implementation. **ZPhysics** is the underlying physics subsystem, which has a few useful methods we can use to manipulate physical game object behavior.
+
+We can add a bullet **btRigidBody** to the physics world by calling the `AddRigidBody` method:
+```c++
+    ZEngine::Physics()->AddRigidBody(rigidBody);
+```
+Note that currently the physics system is directly coupled to the Bullet Physics implementation, but there are plans to abstract the interface away from the underlying library so that physics systems can be swapped at will, like many of the other Zenith systems.
+
+We can perform simple ray casting using the `RayCast` method, which accepts the start position and direction of the ray and returns a raw **ZGameObject** pointer if one was hit:
+```c++
+    ZGameObject* objectHit = ZEngine::Physics()->RayCast(start, direction);
+    if (objectHit) {
+        // Do something game-worthy
+    }
+```
+Both the start position and direction parameters are `glm::vec3` types.
+
+If we'd like to visually debug a collision mesh, we can toggle `DebugDraw` in our rendering code:
+```c++
+    // ... Some rendering stuff happens
+    ZEngine::Physics()->DebugDraw();
+    // ... Some more rendering stuff happens
+```
