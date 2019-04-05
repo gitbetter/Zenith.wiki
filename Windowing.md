@@ -18,7 +18,7 @@ Additionally, we can resize the window with the `ResizeWindow` method:
 ``` 
 Remember that this does not necessarily imply we are changing the resolution as well, so there is no guarantee that specifying these dimensions in pixels will give the desired results.
 
-Take a look at the **ZDomainStrategy** for some more windowing operations that might be useful. You can access the strategy of the windowing system with the `Strategy` method:
+Take a look at the **[ZDomainStrategy](https://github.com/gitbetter/Zenith/blob/master/_Headers/Windowing/ZDomainStrategy.hpp)** interface for some more windowing operations that might be useful. You can access the strategy of the windowing system with the `Strategy` method:
 ```c++
      ZEngine::Domain()->Strategy();
 ```
