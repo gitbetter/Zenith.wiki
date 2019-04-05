@@ -12,4 +12,6 @@ This class, along with the **ZResourceCache**, itself an engine subsystem, allow
 ```c++
     auto imageHandle = ZEngine::ResourceCache()->GetHandle(&imageResource);
 ```
-This will load the resource into main memory if it wasn't already there, but will otherwise fetch the cached resource, which is much faster than going out to disk every time. The above will return a **ZResourceHandle** pointer, described in more detail below.
+This will load the resource into main memory if it wasn't already there, but will otherwise fetch the cached resource, which is much faster than going out to disk every time. The above will return a **[ZResourceHandle](#resource-handles)** pointer, described in more detail below.
+
+## Resource Handles
