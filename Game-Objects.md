@@ -31,7 +31,7 @@ Several other methods of a similar nature are available.
 
 Zenith follows an entity-component model, and therefore makes it trivial to manipulate components on a game object. Note that by design, a game object can only have one component of each type. Check out the [Component](https://github.com/gitbetter/Zenith/wiki/Components) page for more information on components. 
 
-Assuming we have previously defined and initialized a camera component into a shared pointer, we can do the following:
+Assuming we have previously defined and initialized a camera component pointer, we can do the following:
 ```c++
     gameObject->AddComponent(cameraComponent);
     auto cameraComp = gameObject->FindComponent<ZCameraComponent>();   // Returns the camera component just added
