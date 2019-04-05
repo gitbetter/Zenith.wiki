@@ -25,7 +25,7 @@ Certain getters might be of use:
     ZEngine::UI()->UIShader(); 
 ```
 We can also use the templated `FindElement` method to find a UI element of a certain type, passing in the object id as the sole parameter:
-```
+```c++
     auto backgroundImage = ZEngine::UI()->FindElement<ZUIImage>("ZUI_15");
 ```
 ## UI Elements
