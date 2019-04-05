@@ -29,7 +29,7 @@ Zenith has a fresh set of useful, built-in components:
 
 If a game object intends to appear on screen, it needs a **ZGraphicsComponent**. This component holds the model and shader information necessary to draw an object into the current framebuffer. 
 
-This component can be initialized in one of two ways. The first is the standard ZOFNode initializer mentioned in the [Component overview](#overview). The second requires a **ZModel** pointer and a **ZShader** pointer:
+This component can be initialized in one of two ways. The first is the standard **ZOFNode** initializer mentioned in the overview above. The second requires a **ZModel** pointer and a **ZShader** pointer:
 ```c++
     auto graphicsComp1 = std::make_shared<ZGraphicsComponent>();
     auto graphicsComp2 = std::make_shared<ZGraphicsComponent>();
@@ -49,7 +49,7 @@ We can also set the active camera through which we wish to render the object, as
 ```
 The above two methods are mostly used internally within the engine, but are made public for flexibility.
 
-Adding a material to a game object with a ZGraphicsComponent can be done through the component’s `AddMaterial` method. A ZGraphicsComponent can support many materials per object, which allows us to set different materials for the different mesh groups of a model.
+Adding a material to a game object with a **ZGraphicsComponent** can be done through the component’s `AddMaterial` method. A **ZGraphicsComponent** can support many materials per object, which allows us to set different materials for the different mesh groups of a model.
 
 ## ZCameraComponent
 
@@ -58,14 +58,16 @@ Attaching a **ZCameraComponent** to any game object will allow that object to ac
     auto cameraComp = std::make_shared<ZCameraComponent>();
     cameraComp->Initialize(node);
 ```
-We can also also call the ZCameraComponent constructor with the camera type and/or camera position:
+We can also also call the **ZCameraComponent** constructor with the camera type and/or camera position:
 ```c++
     auto cameraComp = std::make_shared<ZCameraComponent>(ZCameraType::Perspective, glm::vec3(1.0f, 10.0f, 10.0f));
 ```
 Several getters allow us to query some of the camera's properties. Two of the most common, needed by renderable game objects, are `ViewMatrix` and `ProjectionMatrix`:
 ```c++
-    cameraComp->ViewMatrix();        // Returns a glm::mat4 view matrix
-    cameraComp->ProjectionMatrix();  // Returns a glm::mat4 projection matrix
+    // Returns a glm::mat4 view matrix
+    cameraComp->ViewMatrix();
+    // Returns a glm::mat4 projection matrix
+    cameraComp->ProjectionMatrix();
 ```
 As a bonus, we can set the camera movement style to either `ZCameraMovementStyle::Normal` or `ZCameraMovementStyle::Follow`, the latter giving us a damped follow camera effect.
 ```c++
@@ -79,7 +81,7 @@ After creating and initializing our camera component, we can attach it to a game
 ```
 Note that we can access the current game using `ZEngine::Game()`. I used a simple `game` variable here to keep it short.
 ## ZPhysicsComponent
-The **ZPhysicsComponent** can be attached to game objects to simulate real world Newtonian mechanics. Zenith uses wrapper classes to allow different physics engines to be swapped in and out, but is currently using the Bullet Physics library as the underlying physics system. Go to [https://github.com/bulletphysics/bullet3](https://github.com/bulletphysics/bullet3) for more information on the Bullet library.
+The **ZPhysicsComponent** can be attached to game objects to simulate real world Newtonian mechanics. Zenith uses wrapper classes to allow different physics engines to be swapped in and out, but is currently using the [Bullet Physics](https://github.com/bulletphysics/bullet3) library as the underlying physics system.
 
 We can create and initialize a **ZPhysicsComponent** in the standard way, using a **ZOFNode** initializer:
 ```c++
@@ -89,7 +91,7 @@ We can create and initialize a **ZPhysicsComponent** in the standard way, using 
 Alternatively, we can build up the physics component by creating an instance and using the necessary setters to supply data:
 ```c++
     physicsComp->SetMass(20.0f); // In Kg
-    physicsComp->SetDamping(0.4f);  // Should typically be in the range [0, 1]
+    physicsComp->SetDamping(0.4f);  // Should usually be in the range [0, 1]
 ```
 We can query any of the set properties with a corresponding getter. We can also add forces and torques to our simulated game objects:
 ```c++
@@ -97,5 +99,6 @@ We can query any of the set properties with a corresponding getter. We can also 
     physicsComp->AddForceAtPoint(force, point); // both force and point are glm::vec3 types
     physicsComp->AddTorque(torque); // also takes in a glm::vec3
 ```
-Take a look at the Physics page for more info on how to work with physics in Zenith. 
+Take a look at the [Physics]() page for more info on how to work with physics in Zenith. 
 ## ZScriptComponent
+ **UNDER ACTIVE DEVELOPMENT**
