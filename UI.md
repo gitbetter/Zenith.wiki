@@ -13,6 +13,10 @@ We can use the UI system to register external font's with the engine, mostly for
 ```c++
     ZEngine::UI()->RegisterFont("Assets/Fonts/roboto.ttf");
 ```
+If we have a **ZUICursor** we'd like to use, it would be best to use the `SetCursor` method to ensure that it is internally drawn above other UI elements:
+```c++
+    ZEngine::UI()->SetCursor(myCursor);
+```
 Certain getters might be of use:
 ```c++
     // Get the ZUICursor if one is set
