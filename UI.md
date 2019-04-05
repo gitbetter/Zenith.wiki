@@ -29,3 +29,6 @@ We can also use the templated `FindElement` method to find a UI element of a cer
     auto backgroundImage = ZEngine::UI()->FindElement<ZUIImage>("ZUI_15");
 ```
 ## UI Elements
+The UI system operates in a hierarchical fashion. All UI elements can have multiple children, all children should only have a single parent, and only the top level root elements are stored within the UI subsystem. The parent child hierarchy is walked down in order to render UI elements and update element states (e.g. If a parent is hidden, all children should be hidden as well).
+
+Several useful methods help us query UI element states, such as the `Hidden`, `Enabled` and `Selected` methods.
