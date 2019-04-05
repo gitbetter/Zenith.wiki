@@ -1,6 +1,8 @@
 ## Overview
 
-The input subsystem is currently very bare-bones, as it mostly passes its work along to the event system to handle input events. The only useful method here is `GetPointerPosition`, which writes out the current mouse position, in screen coordinates, to two out parameters:
+The input subsystem is currently very bare-bones, as it mostly passes its work along to the event system to handle input events. Go to the Event page for more information on events and the event system.
+
+The only useful method here is `GetPointerPosition`, which writes out the current mouse position, in screen coordinates, to two out parameters:
 ```c++
     double x, double y;
     ZEngine::Input()->GetPointerPosition(&x, &y);
