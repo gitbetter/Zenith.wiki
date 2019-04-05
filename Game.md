@@ -21,6 +21,6 @@ We can also tell the game to use the default engine skybox by calling the `SetDe
 ```c++
     game->SetDefaultSkybox();
 ```
-This uses the default skybox textures, as listed under the [ZEngine properties](https://github.com/gitbetter/Zenith/wiki/Engine).
+This uses the default skybox textures, declared in the **[ZEngine](https://github.com/gitbetter/Zenith/blob/master/_Headers/Core/ZEngine.hpp)** implementation.
 
 The `CleanUp` method can be called to properly free up any resources, but this method is automatically called when `ZEngine::CleanUp` executes, so call that instead on application shutdown.
