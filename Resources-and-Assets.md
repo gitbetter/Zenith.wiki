@@ -53,3 +53,19 @@ Resource files are asset containers. They bundle our assets and may or may not c
 Most resource file methods are of little consequence to use, as the resource files are mostly managed internally by the resource cache itself. It may be useful to query the name of the resource file using the `Name` method, or to query the number of resources in the resource file using the `ResourceCount` method.
 
 ## Resource Handles
+
+We use resource handles to interface with the underlying file data we are after. **ZResourceHandle** is a simple wrapper with a few methods to help us access the file's contents.
+
+Using the `Size` method, we can easily get the size, in bytes, of the file in question:
+```c++
+    unsigned int size = myResourceHandle->Size();
+```
+We can access the actual file contents using the `Buffer` and `FluidBuffer` methods. The former returns a read-only data buffer, while the latter returns a mutable read-and-write buffer with the file contents.
+```c++
+    // Cannot write to this buffer... 
+    const char* buffer = myResourceFile->Buffer();
+    // ...but we can write to this one.
+    char* mutableBuffer = myResourceFile->FluidBuffer();
+```
+
+We seldom need to task ourselves with creating resource handles, as these handles are automatically created and populated when we call the resource cache `GetHandle` method for a resource.
