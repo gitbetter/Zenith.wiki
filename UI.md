@@ -64,6 +64,11 @@ Adding child elements is trivial, as all we need to do is call `AddChild` and pa
     element->RemoveChild(button);
 ```
 
+We can use the templated `Child` method to query for the direct UI children of an element:
+```c++
+    auto label = element->Child<ZUIText>("ZUI_52");
+```
+
 Two other methods of interest are the `TrySelect` and `Contains` methods. `Contains` simply checks whether the provided position lies within the element. `TrySelect` attempts to select the element at a given position by using the position to call `Contains`, also checking if the element is enabled. If both conditions pass, the element is selected.
 ```c++
     glm::vec3 position(155.0f, 10.0f, 0.0f);
