@@ -12,7 +12,7 @@ The main purpose of the **ZGame** class is to handle the main game loop, so it w
 ```c++
     game->RunGameLoop();
 ```
-We can add game objects to the game instance using the `AddGameObject` or `AddGameObjects` instance methods, the latter of which takes an initializer list of **[ZGameObject](https://github.com/gitbetter/Zenith/wiki/Game-Objects)** shared pointers:
+We can add game objects to the game instance using the `AddGameObject` or `AddGameObjects` instance methods, the latter of which takes an initializer list of **[ZGameObject](https://github.com/gitbetter/Zenith/wiki/Game-Objects)** pointers:
 ```c++
     game->AddGameObject(go1);
     game->AddGameObjects({go2, go3, go4});
