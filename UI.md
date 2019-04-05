@@ -31,4 +31,26 @@ We can also use the templated `FindElement` method to find a UI element of a cer
 ## UI Elements
 The UI system operates in a hierarchical fashion. All UI elements can have multiple children, all children should only have a single parent, and only the top level root elements are stored within the UI subsystem. The parent child hierarchy is walked down in order to render UI elements and update element states (e.g. If a parent is hidden, all children should be hidden as well).
 
-Several useful methods help us query UI element states, such as the `Hidden`, `Enabled` and `Selected` methods.
+Several useful methods help us query UI element states, such as the `Hidden`, `Enabled` and `Selected` methods. We can also query UI transform properties using the `Position`, `Size` and `Angle` getters:
+```c++
+    if (element->Enabled()) {
+        glm::vec2 pos = element->Position();
+        float angle = element->Angle();
+        // Do something with position and angle...
+    }
+```
+The corresponding setters for the transform properties are `SetPosition`, `SetSize` and `SetRotation`.
+
+An interesting operation to note is the `SetTranslationBounds` method, which allows us to specify bounds beyond which a UI element cannot move:
+```c++
+    element->SetTranslationBounds(0.f, 300.f, 300.f, 0.f);
+```
+The above creates an invisible box 300 pixels wide and tall beyond which the UI element's movement is effectively clamped.
+
+We can set the size, position and rotation of the element relative to it's current tranform properties by using `Scale`, `Translate` and `Rotate` instead of the transform property setters above, which transform the object relative to it's starting reference frame.
+
+We can use `Hide`, `Show`, `Enable`, `Disable`, `Select` and `Deselect` to set the corresponding element states.
+
+Adding child elements is trivial, as all we need to do is call `AddChild` and pass in a shared pointer to another UI element. Removing a child should be second nature.
+
+Two other methods of interest are the `TrySelect` and `Contains` methods. `Contains` simply checks whether the provided position lies within the element. `TrySelect` attempts to select the element at a given position by using the position to call `Contains`, also checking if the element is enabled. If both conditions pass, the element is selected.
