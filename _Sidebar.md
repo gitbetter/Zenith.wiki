@@ -23,4 +23,6 @@
 
 [Windowing](https://github.com/gitbetter/Zenith/wiki/Windowing)
 
+[Resources and Assets](https://github.com/gitbetter/Zenith/wiki/Resources-and-Assets)
+
 [Zenith Object Format](https://github.com/gitbetter/Zenith/wiki/Zenith-Object-Format)
