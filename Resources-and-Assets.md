@@ -41,6 +41,10 @@ The first argument is a regular expression pattern to match file names against, 
 ```
 Note that the `Preload` method is still experimental and under development.
 
+If necessary, we can flush the cache using the `Flush` method:
+```c++
+    ZEngine::ResourceCache()->Flush();
+```
 ## Resource Handles
 
 ## Resource Files
