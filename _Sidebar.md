@@ -17,6 +17,8 @@
 
 [Graphics](https://github.com/gitbetter/Zenith/wiki/Graphics)
 
+[Input](https://github.com/gitbetter/Zenith/wiki/Input)
+
 [Windowing](https://github.com/gitbetter/Zenith/wiki/Windowing)
 
 [Zenith Object Format](https://github.com/gitbetter/Zenith/wiki/Zenith-Object-Format)
