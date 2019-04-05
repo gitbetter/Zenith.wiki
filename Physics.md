@@ -8,7 +8,7 @@ We can add a bullet **btRigidBody** to the physics world by calling the `AddRigi
 ```
 Note that currently the physics system is directly coupled to the Bullet Physics implementation, but there are plans to abstract the interface away from the underlying library so that physics systems can be swapped at will, like many of the other Zenith systems.
 
-We can perform simple ray casting using the `RayCast` method, which accepts the start position and direction of the ray and returns a raw **ZGameObject** pointer if one was hit:
+We can perform simple ray casting using the `RayCast` method, which accepts the start position and direction of the ray and returns a raw **[ZGameObject](https://github.com/gitbetter/Zenith/wiki/Game-Objects)** pointer if one was hit:
 ```c++
     ZGameObject* objectHit = ZEngine::Physics()->RayCast(start, direction);
     if (objectHit) {
