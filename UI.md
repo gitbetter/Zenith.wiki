@@ -47,7 +47,7 @@ An interesting operation to note is the `SetTranslationBounds` method, which all
 ```
 The above creates an invisible box 300 pixels wide and tall beyond which the UI element's movement is effectively clamped.
 
-We can set the size, position and rotation of the element relative to it's current tranform properties by using `Scale`, `Translate` and `Rotate` instead of the transform property setters above, which transform the object relative to it's starting reference frame.
+We can set the size, position and rotation of the element relative to it's current transform properties by using `Scale`, `Translate` and `Rotate` instead of the transform property setters above, which transform the object relative to it's starting reference frame.
 
 We can use `Hide`, `Show`, `Enable`, `Disable`, `Select` and `Deselect` to set the corresponding element states.
 
