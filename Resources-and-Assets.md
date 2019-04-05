@@ -4,3 +4,12 @@ No game, and verily no graphical application in general, is complete without ass
 
 ## Resource Cache
 
+We can create a resource by using the **ZResource** class, which is a simple container that points to a resource and contains only the resource path:
+```c++
+    ZResource imageResource("my_image.png");
+```
+This class, along with the **ZResourceCache**, itself an engine subsystem, allow us to load our assets in an efficient manner. We can pass in a raw **ZResource** pointer to the `GetHandle` resource cache method to obtain the data we need:
+```c++
+    auto imageHandle = ZEngine::ResourceCache()->GetHandle(&imageResource);
+```
+This will load the resource into main memory if it wasn't already there, but will otherwise fetch the cached resource, which is much faster than going out to disk every time.
