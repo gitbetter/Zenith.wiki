@@ -12,7 +12,7 @@ We can also pass in a position and/or orientation to the constructor. Note that 
     glm::quat orientation = glm::quat(glm::vec3(pitch, yaw, roll));
     auto gameObject = std::make_shared<ZGameObject>(position, orientation);
 ```
-A third option is to pass a smart pointer to a **ZOFNode**. This struct is described in more detail in the **Zenith Object Format** page.
+A third option is to pass a smart pointer to a **ZOFNode**. This struct is described in more detail in the **[Zenith Object Format](https://github.com/gitbetter/Zenith/wiki/Zenith-Object-Format)** page.
 ```c++
     auto gameObject = std::make_shared<ZGameObject>(node);
 ```
