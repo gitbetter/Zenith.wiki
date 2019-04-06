@@ -8,7 +8,7 @@ The current implementation uses a simple scanner and recursive descent parser to
 
 ## Format Specification
 
-All objects in a zof file should be delimited by an initial identifier and a terminating ^ caret. Properties are delimited between two colons. Here's an example of simple game object:
+All objects in a zof file should be delimited by an initial identifier and a terminating `^` caret. Properties are delimited between two colons. Here's an example of simple game object:
 ```
     ZGO_05
         :position [10.0, 10.0, 0.0]:
@@ -20,7 +20,9 @@ White space, new lines and carriage returns are safely ignored, so we are just a
 ```
     ZGO_05 :position [10.0, 10.0, 0.0]: :scale [3.0, 3.0, 3.0]: :enabled No: ^
 ```
-Although this is clearly not as readable. Note the use of brackets for lists. We can create lists from numbers, strings and identifiers, but a list may only contain items of a single type:
+Although this is clearly not as readable. 
+
+Note the use of brackets for lists. We can create lists from numbers, strings and identifiers, but a list may only contain items of a single type:
 ```
     ZGO_15
         :strings ["This is a string", "This is not a string, but a lie"]:
@@ -28,8 +30,8 @@ Although this is clearly not as readable. Note the use of brackets for lists. We
         :numbers [0.0, 7.0, 7.0, 3.0, 4.0]: # read this one upside down.. in a calculator
     ^
 ```
-Note that we can also include comments. The zof parser will ignore anything after a # character.
-We can nest one object in another by simply remembering to delimit appropriately with a ^. This is also how we include components in an object:
+Note that we can also include comments. The zof parser will ignore anything after a `#` character.
+We can nest one object in another by simply remembering to delimit appropriately with a `^`. This is also how we include components in an object:
 ```
     ZGO_23
         :prop "Something relevant":
@@ -39,7 +41,7 @@ We can nest one object in another by simply remembering to delimit appropriately
         ^
     ^
 ```
-Built in Zenith components are specified in zof files be omitting the initial Z from the class name (e.g. GraphicsComponent, CameraComponent, PhysicsComponent, ScriptComponent).
+Built in Zenith components are specified in .zof files be omitting the initial Z from the class name (e.g. `GraphicsComponent`, `CameraComponent`, `PhysicsComponent`, `ScriptComponent`).
 
 Note that for certain objects and properties, using an id as the property value acts as a reference to the object with that id in the final parse result. The shaders property above, for example, will reference an object named _ZSH_01_ found in the same file.
 
