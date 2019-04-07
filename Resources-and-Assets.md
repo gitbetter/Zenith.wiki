@@ -2,6 +2,8 @@
 
 No game, and verily no graphical application in general, is complete without assets such as images, sounds and any other kind of data that the application can serialize or read from the disk. Assets are represented by Zenith as resources, and it would be wasteful and time consuming to read the same resource form disk every time we need it, as disk access times can be cumbersome for real time applications. For this reason, Zenith relies heavily on the [resource cache](#resource-cache), and we should use it whenever possible.
 
+Note that it is preferred that you work on a development build of the engine, so that you don't have continually zip and unzip your assets to work with them. You can do this by using the `-development` command line flag for any of the `build` or `rebuild` commands when building the engine. In development builds, Zenith expects to be working on a regular, uncompressed _Assets_ directory residing in the root Zenith location. If you have a fresh copy of Zenith and expect to be using the development build, **please unzip the Assets.zip file into the root project folder first!**
+
 ## Resource Cache
 
 We can create a resource by using the **ZResource** class, which is a simple container that points to a resource and contains only the resource path:
