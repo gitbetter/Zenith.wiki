@@ -1,3 +1,5 @@
+## Overview
+
 ### macOS
 * Run the `build.sh` scripts from within the project directory to generate the necessary Makefile and build configuration. You can optionally specify the `--xcode` command line flag when building with either command to generate an Xcode project if you prefer to work with Xcode.
 * Once the build succeeds, run the `run.sh` script any time to run the engine. On Xcode you can simply click on the build and run button to achieve the same result.
@@ -9,4 +11,7 @@
   
 * Use the CMake GUI to generate the Visual Studio project files, making sure to select *Visual Studio 15 2017 Win64* as the generator.
 
-**Note:** You can include `-development` (`--development` on Unix) as a command line flag for both the `build`  commands. This has some additional implications on how resources are expected to be bundled. For more information check out the [Resources and Assets](https://github.com/gitbetter/Zenith/wiki/Resources-and-Assets) wiki page.
+### Command Line Flags
+
+`-development`
+`--development`|`-d`: Generates a development build. This has some additional implications on how resources are expected to be bundled. For more information check out the [Resources and Assets](https://github.com/gitbetter/Zenith/wiki/Resources-and-Assets) wiki page.
