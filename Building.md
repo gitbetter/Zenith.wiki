@@ -13,7 +13,6 @@
 
 ### Command Line Flags
 
-Windows: `-development`
-Unix: `--development`|`-d`
+####Windows: `-development` Unix: `--development`|`-d`
 ---
 Generates a development build. This has some additional implications on how resources are expected to be bundled. For more information check out the [Resources and Assets](https://github.com/gitbetter/Zenith/wiki/Resources-and-Assets) wiki page.
