@@ -17,3 +17,18 @@ Windows: `-development` Unix: `--development`|`-d`
 
 ---
 Generates a development build. This has some additional implications on how resources are expected to be bundled. For more information check out the [Resources and Assets](https://github.com/gitbetter/Zenith/wiki/Resources-and-Assets) wiki page.
+
+Windows: `-headless` Unix: `--headless`|`-h`
+
+---
+Creates a headless version of the engine. In headless configuration, the editor is stripped out and the engine is built as a standalone executable instead of a separate library.
+
+Windows: `-clean` Unix: `--clean`|`-c`
+
+---
+Cleans the engine build, any project build data (for projects built with the `projectName` flag) and all CMake configuration files, before rebuilding the engine.
+
+Windows: `-projectName` Unix: `--projectName`|`-p`
+
+---
+Generates a project with the given name in the same directory as the engine, pre-linked to a pre-build engine binary.
