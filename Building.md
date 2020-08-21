@@ -31,4 +31,4 @@ Cleans the engine build, any project build data (for projects built with the `pr
 Windows: `-projectName` Unix: `--projectName`|`-p`
 
 ---
-Generates a project with the given name in the same directory as the engine, pre-linked to a pre-build engine binary.
+Generates a project with the given name in the same directory as the engine, pre-linked to a pre-built engine binary.
