@@ -1,24 +1,19 @@
 ## Overview
 
-Unlike other subsystems, the windowing system is relatively straightforward. Windowing operations are performed via the Zenith **ZDomain** class, of which an instance is initialized within the engine during engine initialization.
+Windowing operations are performed via the Zenith **ZDomain** class. Every game instance has it's own domain object, which pertains to the games graphical context. The domain can be queried from within a game or scene using the `Domain` (each has a copy of the domain pointer).
 
-We can query such things as the current window size and resolution easily:
+We can query such things as the current window size, resolution and aspect ratio easily:
 ```c++
-    unsigned int windowWidth = ZEngine::Domain()->WindowWidth();
-    unsigned int resX = ZEngine::Domain()->ResolutionX();
+    glm::vec2 resolution = Domain()->Resolution();
+    glm::vec2 windowSize = Domain()->WindowSize();
+    double aspect = Domain()->Aspect();
 ```
-Note that window size and resolution are kept separately, as some displays and low-level windowing APIs compute window sizes in units that do not always maintain a 1-to-1 correspondence with the number of pixels. To this end, the windowing system can also return a relative resolution ratio, which, as an example, is used internally to keep UI elements properly sized on different displays:
-```c++
-    float yRatio = ZEngine::Domain()->ResolutionYRatio();
-```
+Note that window size and resolution are kept separately, as some displays and low-level windowing APIs compute window sizes in units that do not always maintain a 1-to-1 correspondence with the number of pixels. In most cases, you'll want to be making calls to `Resolution` as this returns a pixel resolution that is more uniform across platforms and easier to control.
 
 Additionally, we can resize the window with the `ResizeWindow` method:
 ```c++
     ZEngine::Domain()->ResizeWindow(800, 600);
 ``` 
-Remember that this does not necessarily imply we are changing the resolution as well, so there is no guarantee that specifying these dimensions in pixels will give the desired results.
+Remember that this does not necessarily imply we are changing the resolution as well, so there is no guarantee that specifying these dimensions in pixels will give the desired results. Once the window size changes, the resolution should update, so it can be queried again afterwards with a call to `Resolution`.
 
-Take a look at the **[ZDomainStrategy](https://github.com/gitbetter/Zenith/blob/master/_Headers/Windowing/ZDomainStrategy.hpp)** interface for some more windowing operations that might be useful. You can access the strategy of the windowing system with the `Strategy` method:
-```c++
-     ZEngine::Domain()->Strategy();
-```
+Take a look at the **[ZDomain](https://github.com/gitbetter/Zenith/blob/master/_Headers/Windowing/ZDomainStrategy.hpp)** interface for some more windowing operations that might be useful. Ideally, each graphics platform will have its own implementation of **ZDomain**. Currently the engine only contains an OpenGL implementation.
