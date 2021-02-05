@@ -1,10 +1,10 @@
 ## Overview
 
-No game, and verily no graphical application in general, is complete without assets such as images, sounds and any other kind of data that the application can serialize or read from the disk. Assets are represented by Zenith as resources, and it would be wasteful and time consuming to read the same resource form disk every time we need it, as disk access times can be cumbersome for real time applications. For this reason, Zenith relies heavily on the [resource cache](#resource-cache), and we should use it whenever possible.
+No game, and verily no graphical application in general, is complete without assets such as images, sounds and any other kind of data that the application can serialize or read from disk. Assets are represented by Zenith as resources, and it would be wasteful and time consuming to read the same resource form disk every time we need it, as disk access times can be cumbersome for real time applications. For this reason, Zenith relies heavily on the [resource cache](#resource-cache), and we should use it whenever possible.
 
-Zenith recognizes the root level _Assets_ folder as it's go to location for all asset-like things. Having a custom assets folder with a user-defined name is planned for a future iteration of the engine, but is not currently supported. **All assets must live within the _Assets_ directory!**
+Zenith recognizes the root level _Assets_ folder as it's go to location for all asset-like things. You can also register your own resource files with the engine, as described in the next section.
 
-Note that it is preferred that you work on a development build of the engine, so that you don't have continually zip and unzip your assets to work with them. You can do this by using the `-development` command line flag (or `--development` on Unix) for any of the `build` or `rebuild` commands when building the engine. In development builds, Zenith expects to be working on a regular, uncompressed _Assets_ directory residing in the root Zenith location. If you have a fresh copy of Zenith and expect to be using the development build, **please unzip the _Assets.zip_ file into the root project folder first!**
+Note that it is preferred that you work on a development build of the engine, so that you don't have continually zip and unzip your assets to work with them. Automatically packaging files based on your configuration is planned for a future build of the Engine. For now it is recommended that you use the the `-development` command line flag (or `--development` on Unix) for any of the `build` or `rebuild` commands developing with the engine. In development builds, Zenith will pull from a regular, uncompressed _Assets_ directory residing in the root Zenith location, or from any user registered directory.
 
 ## Resource Cache
 
@@ -16,14 +16,16 @@ This class, along with the **ZResourceCache**, itself an engine subsystem, allow
 ```c++
     auto imageHandle = ZEngine::ResourceCache()->GetHandle(&imageResource);
 ```
-This will load the resource into main memory if it wasn't already there, but will otherwise fetch the cached resource, which is much faster than going out to disk every time. The above will return a **[ZResourceHandle](#resource-handles)** pointer, described in more detail below.
+The above will return a **[ZResourceHandle](#resource-handles)** pointer, described in more detail below. This will load the resource into main memory if it wasn't already there, but will otherwise fetch the cached resource, which is much faster than going out to disk every time. This is not guaranteed to prevent cache misses. It is recommended that you play around with the cache size according to how much memory you want to preallocate.
 
-We can register our own resource loaders with the system to load the resources we are expecting. In order to do this, we must subclass the **ZResourceLoader** interface and override the relevant methods. Take a look at the [currently available loaders](https://github.com/gitbetter/Zenith/tree/master/_Headers/ResourceCache/ResourceLoaders) to get a feel for how this should be done. Once we have our resource loader, we can register it with the `AddResourceLoader` method:
+We can register our own resource loaders with the system to load the resources we are expecting. In order to do this, we must subclass the **ZResourceLoader** interface and override the relevant methods. Take a look at the [currently available loaders](https://github.com/gitbetter/Zenith/tree/master/Engine/_Headers/ResourceCache/ResourceLoaders) to get a feel for how this should be done. Once we have our resource loader, we can register it with the `AddResourceLoader` method:
 ```c++
     std::shared_ptr<MyResourceLoaderType> myLoader;
     // ... Do your loader initialization ...
     ZEngine::ResourceCache()->RegisterLoader(myLoader);
 ```
+Loaders are responsible for parsing specific file or package types, so foreign file types coming from different DCC platforms will need their own loaders. Currently Zenith only supports a tiny fraction of all the digital resource types in the universe.
+
 The resource system is abstract and capable enough to handle many different types of resource files. Have a look at the section on [Resource Files](#resource-files) for more information. We can create our own resource files using the **ZResourceFile** interface, and add as many as we want to the resource cache:
 ```c++
     std::shared_ptr<MyResourceFile> bundle;
