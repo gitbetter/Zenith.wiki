@@ -1,3 +1,5 @@
+### [Outdated documentation. To be updated]
+
 ## Overview
 
 In order to have more control over the creative output, Zenith makes use of a custom UI solution in lieu of a standard UI library. This allows us to integrate custom UI components and animations without having to leave the familiar territory of the engine.
