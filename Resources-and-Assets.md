@@ -18,14 +18,6 @@ This class, along with the **ZResourceCache**, itself an engine subsystem, allow
 ```
 The above will return a **[ZResourceHandle](#resource-handles)** pointer, described in more detail below. This will load the resource into main memory if it wasn't already there, but will otherwise fetch the cached resource, which is much faster than going out to disk every time. This is not guaranteed to prevent cache misses. It is recommended that you play around with the cache size according to how much memory you want to preallocate.
 
-We can register our own resource loaders with the system to load the resources we are expecting. In order to do this, we must subclass the **ZResourceLoader** interface and override the relevant methods. Take a look at the [currently available loaders](https://github.com/gitbetter/Zenith/tree/master/Engine/_Headers/ResourceCache/ResourceLoaders) to get a feel for how this should be done. Once we have our resource loader, we can register it with the `AddResourceLoader` method:
-```c++
-    std::shared_ptr<MyResourceLoaderType> myLoader;
-    // ... Do your loader initialization ...
-    ZEngine::ResourceCache()->RegisterLoader(myLoader);
-```
-Loaders are responsible for parsing specific file or package types, so foreign file types coming from different DCC platforms will need their own loaders. Currently Zenith only supports a tiny fraction of all the digital resource types in the universe.
-
 The resource system is abstract and capable enough to handle many different types of resource files. Have a look at the section on [Resource Files](#resource-files) for more information. We can create our own resource files using the **ZResourceFile** interface, and add as many as we want to the resource cache:
 ```c++
     std::shared_ptr<MyResourceFile> bundle;
@@ -51,6 +43,16 @@ If necessary, we can flush the cache using the `Flush` method:
 ```c++
     ZEngine::ResourceCache()->Flush();
 ```
+
+## Resource Loaders
+
+We can register our own resource loaders with the system to load the resources we are expecting. In order to do this, we must subclass the **ZResourceLoader** interface and override the relevant methods. Take a look at the [currently available loaders](https://github.com/gitbetter/Zenith/tree/master/Engine/_Headers/ResourceCache/ResourceLoaders) to get a feel for how this should be done. Once we have our resource loader, we can register it with the `AddResourceLoader` method:
+```c++
+    std::shared_ptr<MyResourceLoaderType> myLoader;
+    // ... Do your loader initialization ...
+    ZEngine::ResourceCache()->RegisterLoader(myLoader);
+```
+Loaders are responsible for parsing specific file or package types, so foreign file types coming from different DCC platforms will need their own loaders. Currently Zenith only supports a tiny fraction of all the digital resource types in the universe.
 
 ## Resource Files
 
