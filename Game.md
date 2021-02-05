@@ -1,26 +1,28 @@
 ## Overview
 
-If the **[ZEngine](https://github.com/gitbetter/Zenith/wiki/Engine)** is the heart and soul of a Zenith application, the **ZGame** is the circulatory system. It is responsible for running the main, high-level game loop, and keeps track of game objects, cameras, lights and the game's skybox. 
+While **[ZServices](https://github.com/gitbetter/Zenith/wiki/Engine)** provides utilities across the entire engine, a **ZGame** acts as the heart of a single simulation experience. It is responsible for running the main, high-level game loop, it keeps track of loaded scenes and it holds together game specific subsystems, including
+* A Domain
+* A Physics Universe
+* An Audio Provider
+* An Asset Store
+* Game Configuration
 
-All Zenith objects are handled using pointers, so creating a new **ZGame** instance is a trivial task:
-```c++
-    auto game = std::make_shared<ZGame>();
-```
-A game instance should be provided to the engine upon initialization, as described in the [Engine](https://github.com/gitbetter/Zenith/wiki/Engine) page.
+All of these game systems are passed down to scenes when they are added to the game, in order to avoid long call chains and pointer dereferences and somewhat honor The Law of Demeter.
 
-The main purpose of the **ZGame** class is to handle the main game loop, so it would behoove us not to call the appreciably important `RunGameLoop` method when we are ready to run the game:
+The main purpose of the **ZGame** class is to handle the main game loop, so it would behoove us not to call the appreciably important `Loop` method when we are ready to run the game:
 ```c++
-    game->RunGameLoop();
+    game->Loop();
 ```
-We can add game objects to the game instance using the `AddGameObject` or `AddGameObjects` instance methods, the latter of which takes an initializer list of **[ZGameObject](https://github.com/gitbetter/Zenith/wiki/Game-Objects)** pointers:
-```c++
-    game->AddGameObject(go1);
-    game->AddGameObjects({go2, go3, go4});
-```
-We can also tell the game to use the default engine skybox by calling the `SetDefaultSkybox` method:
-```c++
-    game->SetDefaultSkybox();
-```
-This uses the default skybox textures, declared in the **[ZEngine](https://github.com/gitbetter/Zenith/blob/master/_Headers/Core/ZEngine.hpp)** implementation.
 
-The `CleanUp` method can be called to properly free up any resources, but this method is automatically called when `ZEngine::CleanUp` executes, so call that instead on application shutdown.
+We can always call `Provide` methods for any of the above systems if we wish to change out the implementation at runtime
+```c++
+    ZDomainOptions domainOptions;
+    domainOptions.windowSize.x = 3840;
+    domainOptions.windowSize.y = 2160;
+    auto newContext = ZDomain::Create(domainOptions);
+    game->Provide(newContext);
+```
+
+The `CleanUp` method should be called after `Loop` in order to properly free up any resources after the game loop completes.
+
+Take a look at the [editor startup file](https://github.com/gitbetter/Zenith/blob/master/Engine/_Editor/_Source/main.cpp) and feel the simplicity.
