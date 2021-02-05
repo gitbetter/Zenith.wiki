@@ -54,3 +54,5 @@ Ticking the process runner is as simple as calling its `UpdateProcesses` method:
     ZEngine::ProcessRunner()->UpdateProcesses();
 ```
 If a process is attached in an uninitialized state, this method will properly initialize the process. Thenceforth, a process’s `Update` method will be called until it is aborted, or finished, at which point the process runner will queue any child process if it exists, and then proceed to remove the finished parent process from the internal list.
+
+Calling `UpdateProcesses()` is not strictly necessary, as it is done internally by every game loop.
