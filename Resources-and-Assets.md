@@ -80,3 +80,11 @@ We can access the actual file contents using the `Buffer` and `FluidBuffer` meth
 We seldom need to task ourselves with creating resource handles, as these handles are automatically created and populated when we call the resource cache `GetHandle` method for a resource.
 
 If you are creating a new asset type to be loaded within the engine and have created the appropriate resource loader, it may be useful to include extra data with the asset's resource handles. To this end, there is a **ZResourceExtraData** class which can be subclassed and passed into a resource handle using the `SetExtra` method once the handle is created.
+
+Here's an example of how it's done for **ZOF** files within the engine
+```c++
+    ZOFParser parser;
+    std::shared_ptr<ZZOFResourceExtraData> extraData = std::make_shared<ZZOFResourceExtraData>();
+    extraData->objectTree_ = parser.Parse(std::string((const char*)handle->Buffer()));
+    handle->SetExtra(extraData);
+```
