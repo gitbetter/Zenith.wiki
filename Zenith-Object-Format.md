@@ -49,7 +49,7 @@ Zenith follows certain identifier conventions to resolve the different object ty
 ## ZOFTree
 The internal **ZOFParser** class parses .zof files to build a tree representation that is stored in a **ZOFTree** struct instance. A **ZOFTree** is really just an alias for a **ZOFNode** which stores a pointer to a root **ZOFNode** as well as a list of pointers to child nodes. We can use the `ToString` method to inspect the contents of a node:
 ```c++
-    _Z(node->ToString(), ZINFO);
+    LOG(node->ToString(), ZSeverity::Info);
 ```
 Most objects parsed will be stored in the **ZOFObjectNode** subclass. This subclass contains a `properties` member that is used to access a properties map, where the key is the property name and the value a **ZOFPropertyNode** pointer. We can therefore access properties simply by subscripting the `properties` member:
 ```c++
@@ -70,4 +70,14 @@ The above call tells the property node to fetch the first **ZOFNumber** value av
 Subsequently, we can query the underlying value of the **ZOFValueTerminal** by using its `value` member:
 ```c++
     float num = val->value;  // Assuming val is a ZOFNumber
+```
+
+Here's a complete example from the ZCamera class that populates the camera's movement speed based on a ZOFObjectNode property
+```c++
+    ZOFPropertyMap props = node->properties;
+    if (props.find("speed") != props.end() && props["speed"]->HasValues())
+    {
+        std::shared_ptr<ZOFNumber> prop = props["speed"]->Value<ZOFNumber>(0);
+        movementSpeed_ = prop->value;
+    }
 ```
