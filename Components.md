@@ -1,3 +1,5 @@
+### [Outdated documentation. To be updated]
+
 ## Overview
 
 Components are the behavioral brains of Zenith game objects. They can easily be plugged in and reused to provide highly extensible game object operations. We can easily create our own by subclassing the **ZComponent** class. The ZComponent interface itself subclasses **[ZProcess](https://github.com/gitbetter/Zenith/wiki/Processes)**, so all of the relevant methods are avaiable.
