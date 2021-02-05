@@ -16,4 +16,4 @@ Additionally, we can resize the window with the `ResizeWindow` method:
 ``` 
 Remember that this does not necessarily imply we are changing the resolution as well, so there is no guarantee that specifying these dimensions in pixels will give the desired results. Once the window size changes, the resolution should update, so it can be queried again afterwards with a call to `Resolution`.
 
-Take a look at the **[ZDomain](https://github.com/gitbetter/Zenith/blob/master/_Headers/Windowing/ZDomainStrategy.hpp)** interface for some more windowing operations that might be useful. Ideally, each graphics platform will have its own implementation of **ZDomain**. Currently the engine only contains an OpenGL implementation.
+Take a look at the **[ZDomain](https://github.com/gitbetter/Zenith/blob/master/Engine/_Headers/Graphics/ZDomain.hpp)** interface for some more windowing operations that might be useful. Ideally, each graphics platform will have its own implementation of **ZDomain**. Currently the engine only contains an OpenGL implementation.
