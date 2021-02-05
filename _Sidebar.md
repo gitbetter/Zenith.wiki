@@ -1,7 +1,7 @@
 # Zenith
 [Building](https://github.com/gitbetter/Zenith/wiki/Building)
 
-[Engine-Services](https://github.com/gitbetter/Zenith/wiki/Engine-Services)
+[Engine Services](https://github.com/gitbetter/Zenith/wiki/Engine-Services)
 
 [Game](https://github.com/gitbetter/Zenith/wiki/Game)
 
