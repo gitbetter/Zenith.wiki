@@ -45,7 +45,7 @@ Built in Zenith components are specified in .zof files be omitting the initial Z
 
 Note that for certain objects and properties, using an id as the property value acts as a reference to the object with that id in the final parse result. The shaders property above, for example, will reference an object named _ZSH_01_ found in the same file.
 
-Zenith follows certain identifier conventions to resolve the different object types. All game object identifiers should start with `ZGO`, all shaders with `ZSH`, all textures with `ZTEX`, all scripts with `ZSCR` and all UI elements with `ZUI`. Refer to [basic_scene.zof](https://github.com/gitbetter/Zenith/blob/master/Engine/_Assets/demo_scene.zof) for a more complete object file example.
+Zenith follows certain identifier conventions to resolve the different object types. All game object identifiers should start with `ZGO`, all shaders with `ZSH`, all textures with `ZTEX`, all scripts with `ZSCR` and all UI elements with `ZUI`. Refer to [demo_scene.zof](https://github.com/gitbetter/Zenith/blob/master/Engine/_Assets/demo_scene.zof) for a more complete object file example.
 ## ZOFTree
 The internal **ZOFParser** class parses .zof files to build a tree representation that is stored in a **ZOFTree** struct instance. A **ZOFTree** is really just an alias for a **ZOFNode** which stores a pointer to a root **ZOFNode** as well as a list of pointers to child nodes. We can use the `ToString` method to inspect the contents of a node:
 ```c++
