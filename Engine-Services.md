@@ -1,6 +1,6 @@
 ## Overview
 
-The **ZServices** class is the nervous system of the Zenith engine, servicing any and all points of interest. It contains static subsystem instances and is instantiated once upon initialization of at least one game instance. the **ZServices** static class provides the following subsystems:
+The **ZServices** class utilities provider of the Zenith engine, servicing any and all points of interest. It contains static subsystem instances and is instantiated once upon initialization of at least one game instance. the **ZServices** static class provides the following subsystems:
 
 * Platform Graphics Calls
 * Input Processor
