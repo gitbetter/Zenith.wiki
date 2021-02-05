@@ -59,9 +59,7 @@ Loaders are responsible for parsing specific file or package types, so foreign f
 
 ## Resource Files
 
-Resource files are asset containers. They bundle our assets and may or may not compress them into a compact, game-ready format. New resource files can be defined by subclassing the **ZResourceFile** interface and overriding the appropriate methods. Zenith currently uses ZIP files as the primary engine resource file. Take a look at **[ZZipFile](https://github.com/gitbetter/Zenith/blob/master/_Headers/ResourceCache/ResourceFiles/ZZipFile.hpp)** to get a feel for how resource files work.
-
-Most resource file methods are of little consequence to use, as the resource files are mostly managed internally by the resource cache itself. It may be useful to query the name of the resource file using the `Name` method, or to query the number of resources in the resource file using the `ResourceCount` method.
+Resource files are asset containers. They bundle our assets and may or may not compress them into a compact, game-ready format. New resource files can be defined by subclassing the **ZResourceFile** interface and overriding the appropriate methods. Zenith currently uses development and ZIP files as the primary engine resource file. Take a look at **[ZZipFile](https://github.com/gitbetter/Zenith/blob/master/_Headers/ResourceCache/ResourceFiles/ZZipFile.hpp)** to get a feel for how resource files work.
 
 ## Resource Handles
 
@@ -71,7 +69,7 @@ Using the `Size` method, we can easily get the size, in bytes, of the file in qu
 ```c++
     unsigned int size = myResourceHandle->Size();
 ```
-We can access the actual file contents using the `Buffer` and `FluidBuffer` methods. The former returns a read-only data buffer, while the latter returns a mutable read-and-write buffer with the file contents.
+We can access the actual file contents using the `Buffer` and `FluidBuffer` methods. The former returns a read-only data buffer, while the latter returns a mutable buffer with the file's contents.
 ```c++
     // Cannot write to this buffer... 
     const char* buffer = myResourceFile->Buffer();
@@ -80,3 +78,5 @@ We can access the actual file contents using the `Buffer` and `FluidBuffer` meth
 ```
 
 We seldom need to task ourselves with creating resource handles, as these handles are automatically created and populated when we call the resource cache `GetHandle` method for a resource.
+
+If you are creating a new asset type to be loaded within the engine and have created the appropriate resource loader, it may be useful to include extra data with the asset's resource handles. To this end, there is a **ZResourceExtraData** class which can be subclassed and passed into a resource handle using the `SetExtra` method once the handle is created.
