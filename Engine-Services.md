@@ -7,7 +7,7 @@ The **ZServices** class is the nervous system of the Zenith engine, servicing an
 * Process Runner
 * Event Agent
 * Resource Cache
-* Script Manager [WIP]
+* Script Manager [_WIP_]
 * Loggers
 
 There is not much to be said about **ZServices** itself, but there is much to be said about the individual subsystems.
