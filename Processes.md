@@ -30,7 +30,7 @@ All Zenith processes, whether objects, components or other classes, contain a pr
 ```c++
     // Set a unique id for every subclass instance of ZProcess.
     // Append or prepend to this as you see fit and feel free to use your own RNG implementation.
-    statid ZIDSequence idGenerator_;
+    static ZIDSequence idGenerator_;
     ... Some time later ...
     id_ = idGenerator_->Next();
 ```
