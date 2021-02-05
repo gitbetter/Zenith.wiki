@@ -1,3 +1,5 @@
+### [Outdated documentation. To be updated]
+
 ## Overview
 
 Zenith features an extensible event system that works across engine subsystems and even Lua scripts. The **ZEvent** class is the base interface for all events and can be sub-classed to create custom events. If your intent is to create a custom event for use with the engine, make sure to define a static `Type` property with a unique identifier in your subclass. Take a look at the [ready made events](https://github.com/gitbetter/Zenith/tree/master/_Source/EventAgent/Events) for some examples.
