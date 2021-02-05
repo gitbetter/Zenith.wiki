@@ -1,3 +1,5 @@
+### [Outdated documentation. To be updated]
+
 ## Overview
 
 Zenith includes an abstract script manager interface that we can derive and tailor to virtually any scripting language. Currently the engine makes use of Lua for any and all scripting, using the modern [sol2](https://github.com/ThePhD/sol2) Lua binding library.
