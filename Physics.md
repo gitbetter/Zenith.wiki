@@ -4,7 +4,7 @@ As mentioned in the **[ZPhysicsComponent](https://github.com/gitbetter/Zenith/wi
 
 Every game has its own physics universe, queryable with a call to the game or scene's `PhysicsUniverse()` getter.
 
-We can add a bullet **btRigidBody** to the physics world by calling the `AddRigidBody` method:
+We can add a **ZRigidBody** to the physics universe by calling the `AddRigidBody` method:
 ```c++
     ZEngine::Physics()->AddRigidBody(rigidBody);
 ```
