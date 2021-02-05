@@ -1,4 +1,6 @@
-## Overview
+### [Outdated documentation. To be updated]
+
+## Overview 
 
 A **ZGameObject** is the central point of focus in any Zenith game. It defines game objects that can be placed and manipulated in the world, whether they are visible or not. It is a subclass of **ZProcess**, described in the Process page.
 
