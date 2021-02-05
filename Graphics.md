@@ -1,3 +1,5 @@
+### [Outdated documentation. To be updated]
+
 ## Overview
 
 The **ZGraphics** subsystem is responsible for anything and everything to do with rendering objects on the screen. The graphics subsystem, as well as most other Zenith subsystems, use the [strategy pattern](https://en.wikipedia.org/wiki/Strategy_pattern) to allow the systems to be modular, so we can easily swap in different implementations for a given subsystem. Take a look at the [ZGraphicsStrategy](https://github.com/gitbetter/Zenith/blob/master/_Headers/Graphics/Strategies/ZGraphicsStrategy.hpp) class declaration to get a feel for some of the operations available in the graphics system.
