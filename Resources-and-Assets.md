@@ -14,7 +14,7 @@ We can create a resource by using the **ZResource** class, which is a simple con
 ```
 This class, along with the **ZResourceCache**, itself an engine subsystem, allow us to load our assets in an efficient manner. We can pass in a raw **ZResource** pointer to the `GetHandle` resource cache method to obtain the data we need:
 ```c++
-    auto imageHandle = ZEngine::ResourceCache()->GetHandle(&imageResource);
+    auto imageHandle = ZServices::ResourceCache()->GetHandle(&imageResource);
 ```
 The above will return a **[ZResourceHandle](#resource-handles)** pointer, described in more detail below. This will load the resource into main memory if it wasn't already there, but will otherwise fetch the cached resource, which is much faster than going out to disk every time. This is not guaranteed to prevent cache misses. It is recommended that you play around with the cache size according to how much memory you want to preallocate.
 
@@ -22,16 +22,19 @@ The resource system is abstract and capable enough to handle many different type
 ```c++
     std::shared_ptr<MyResourceFile> bundle;
     // Initialize the resource file...
-    ZEngine::ResourceCache()->RegisterResourceFile(bundle);
+    ZServices::ResourceCache()->RegisterResourceFile(bundle);
 ```
-At any time we can set the active resource file with a call to `SetActiveResourceFile`:
+
+We can request resource files asynchronously using the `RequestHandle` method, which takes in a **ZResource** instance and returns the requested resource at a later time via a **ZResourceLoadedEvent**. Take a look at the event system for more on that.
+
 ```c++
-    ZEngine::ResourceCache()->SetActiveResourceFile(bundle);
+    ZResource iconResource("/Images/icon.png", ZResourceType::Texture);
+    ZServices::ResourceCache()->RequestHandle(iconResource);
 ```
 
 We can preload certain assets of a particular resource file into memory using the `Preload` method. This is useful for pinch point or level chunking:
 ```c++
-    ZEngine::ResourceCache()->Preload(pattern, &myProgressCallback);
+    ZServices::ResourceCache()->Preload(pattern, &myProgressCallback);
 ```
 The first argument is a regular expression pattern to match file names against, and the second is a function pointer to a progress callback, so we can see how much has been loaded so far. It might be useful to have separate folders for different levels or pinch points within a resource file, and use the folder paths as the pattern to match against:
 ```c++
@@ -41,7 +44,7 @@ Note that the `Preload` method is still experimental and under development.
 
 If necessary, we can flush the cache using the `Flush` method:
 ```c++
-    ZEngine::ResourceCache()->Flush();
+    ZServices::ResourceCache()->Flush();
 ```
 
 ## Resource Loaders
@@ -50,7 +53,7 @@ We can register our own resource loaders with the system to load the resources w
 ```c++
     std::shared_ptr<MyResourceLoaderType> myLoader;
     // ... Do your loader initialization ...
-    ZEngine::ResourceCache()->RegisterLoader(myLoader);
+    ZServices::ResourceCache()->RegisterLoader(myLoader);
 ```
 Loaders are responsible for parsing specific file or package types, so foreign file types coming from different DCC platforms will need their own loaders. Currently Zenith only supports a tiny fraction of all the digital resource types in the universe.
 
