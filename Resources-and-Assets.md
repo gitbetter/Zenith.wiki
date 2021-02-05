@@ -25,7 +25,7 @@ The resource system is abstract and capable enough to handle many different type
     ZServices::ResourceCache()->RegisterResourceFile(bundle);
 ```
 
-We can request resource files asynchronously using the `RequestHandle` method, which takes in a **ZResource** instance and returns the requested resource at a later time via a **ZResourceLoadedEvent**. Take a look at the event system for more on that.
+We can request resource files asynchronously using the `RequestHandle` method, which takes in a **ZResource** instance and returns the requested resource at a later time via a **ZResourceLoadedEvent**. Take a look at the [event system](https://github.com/gitbetter/Zenith/wiki/Events) for more on that.
 
 ```c++
     ZResource iconResource("/Images/icon.png", ZResourceType::Texture);
