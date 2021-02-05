@@ -72,7 +72,7 @@ Subsequently, we can query the underlying value of the **ZOFValueTerminal** by u
     float num = val->value;  // Assuming val is a ZOFNumber
 ```
 
-Here's a complete example from the [ZCamera](https://github.com/gitbetter/Zenith/blob/master/Engine/_Source/GameObjects/ZCamera.cpp) class that populates the camera's movement speed based on a ZOFObjectNode property
+Here's a complete example from the [ZCamera](https://github.com/gitbetter/Zenith/blob/master/Engine/_Source/GameObjects/ZCamera.cpp) class that populates the camera's movement speed based on a **ZOFObjectNode** property
 ```c++
     ZOFPropertyMap props = node->properties;
     if (props.find("speed") != props.end() && props["speed"]->HasValues())
