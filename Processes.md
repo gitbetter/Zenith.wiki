@@ -4,7 +4,7 @@ Zenith attempts to stay true to an [entity-component architecture](https://en.wi
 
 Upon creating a **ZProcess** pointer, we can attach it to the engine process runner:
 ```c++
-    ZEngine::ProcessRunner()->AttachProcess(process);
+    ZServices::ProcessRunner()->AttachProcess(process);
 ```
 Take a look at the [Process Runner](#process-runner) section for more information on the process runner implementation.
 
@@ -41,17 +41,17 @@ All Zenith processes, whether objects, components or other classes, contain a pr
 
 To attach a process to the runner we simply call it’s `AttachProcess` method and pass in the process pointer like so:
 ```c++
-    ZEngine::ProcessRunner()->AttachProcess(process);
+    ZServices::ProcessRunner()->AttachProcess(process);
 ```
 We can kill all the currently running processes by calling `AbortAllProcesses`:
 ```c++
-    ZEngine::ProcessRunner()->AbortAllProcesses(true);
+    ZServices::ProcessRunner()->AbortAllProcesses(true);
 ```
 By passing in a boolean, we instruct the process runner as to whether or not it should immediately abort a process, or leave it in its current state. Regardless, all processes will be removed from the runner's internal list.
 
 Ticking the process runner is as simple as calling its `UpdateProcesses` method:
 ```c++
-    ZEngine::ProcessRunner()->UpdateProcesses();
+    ZServices::ProcessRunner()->UpdateProcesses();
 ```
 If a process is attached in an uninitialized state, this method will properly initialize the process. Thenceforth, a process’s `Update` method will be called until it is aborted, or finished, at which point the process runner will queue any child process if it exists, and then proceed to remove the finished parent process from the internal list.
 
